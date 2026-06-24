@@ -1,0 +1,143 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.LocationModel
+
+<div class="container mt-4">
+
+    <h3 class="text-center text-info fw-bold mb-4">Location</h3>
+
+    <div class="card shadow p-4">
+
+        <form method="post">
+
+            <div class="row g-3">
+
+                <!-- Location Name -->
+                <div class="col-md-6">
+                    <label>Location Name <span class="text-danger">*</span></label>
+                    <input asp-for="Location.LocationName" class="form-control" placeholder="Enter Location Name" />
+                    <span asp-validation-for="Location.LocationName" class="text-danger"></span>
+                </div>
+
+                <!-- Address -->
+                <div class="col-md-6">
+                    <label>Location Address <span class="text-danger">*</span></label>
+                    <textarea asp-for="Location.LocationAddress" class="form-control" placeholder="Enter Address"></textarea>
+                    <span asp-validation-for="Location.LocationAddress" class="text-danger"></span>
+                </div>
+
+                <!-- State -->
+                <div class="col-md-6">
+                    <label>State <span class="text-danger">*</span></label>
+                    <select asp-for="Location.StateId"
+                            asp-items="Model.States"
+                            class="form-control">
+                        <option value="">-- Select State --</option>
+                    </select>
+                    <span asp-validation-for="Location.StateId" class="text-danger"></span>
+                </div>
+
+                <!-- Store -->
+                <div class="col-md-6">
+                    <label>Store <span class="text-danger">*</span></label>
+                    <select asp-for="Location.StoreId"
+                            asp-items="Model.Stores"
+                            class="form-control">
+                        <option value="">-- Select Store --</option>
+                    </select>
+                    <span asp-validation-for="Location.StoreId" class="text-danger"></span>
+                </div>
+
+                <!-- GST -->
+                <div class="col-md-6">
+                    <label>GST No</label>
+                    <input asp-for="Location.GSTNo" class="form-control" placeholder="Enter GST No" />
+                </div>
+
+                <!-- Plant Code -->
+                <div class="col-md-6">
+                    <label>Plant Code <span class="text-danger">*</span></label>
+                    <input asp-for="Location.PlantCode" class="form-control" placeholder="Enter Plant Code" />
+                    <span asp-validation-for="Location.PlantCode" class="text-danger"></span>
+                </div>
+
+                <!-- GL Code -->
+                <div class="col-md-6">
+                    <label>GL Code</label>
+                    <input asp-for="Location.GLCode" class="form-control" placeholder="Enter GL Code" />
+                </div>
+
+                <!-- Contact Person -->
+                <div class="col-md-6">
+                    <label>Contact Person</label>
+                    <input asp-for="Location.ContactPerson" class="form-control" placeholder="Enter Contact Person" />
+                </div>
+
+                <!-- Remarks -->
+                <div class="col-md-12">
+                    <label>Remarks</label>
+                    <textarea asp-for="Location.Remarks" class="form-control" placeholder="Enter Remarks"></textarea>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5">Add Location</button>
+            </div>
+
+        </form>
+
+    </div>
+    <div class="card p-3 mt-4 table-responsive">
+
+            <div class="d-grid mb-3">
+                <a asp-page="./Location" asp-page-handler="ExportExcel"
+                    class="btn btn-success w-100">
+                Download Location Excel
+                </a>
+            </div>
+            <hr />
+
+                <h4 class="text-center mt-4">Location List</h4>
+
+            <table class="table table-bordered mt-3">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Location</th>
+                                <th>Address</th>
+                                <th>State</th>
+                                <th>Store</th>
+                                <th>Plant Code</th>
+                            </tr>
+                        </thead>
+                <tbody>
+                        @if (Model.LocationList.Any())
+                        {
+                            int i = 1;
+                            foreach (var item in Model.LocationList)
+                            {
+                               <tr>
+                                   <td>@i</td>
+                                   <td>@item.LocationName</td>
+                                   <td>@item.LocationAddress</td>
+                                   <td>@item.State?.StateName</td>
+                                   <td>@item.Store?.StoreName</td>
+                                   <td>@item.PlantCode</td>
+                               </tr>
+                               i++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">No data found</td>
+                            </tr>
+                        }
+                </tbody>
+            </table>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

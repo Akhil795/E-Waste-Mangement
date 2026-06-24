@@ -1,0 +1,94 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.SubLocationModel
+
+<div class="container mt-4">
+
+    <h3 class="text-center text-info fw-bold mb-4">Sub Location</h3>
+
+    <div class="card shadow p-4">
+
+        <form method="post">
+
+            <div class="row g-3">
+
+                <!-- Location Dropdown -->
+                <div class="col-md-6">
+                    <label>Location <span class="text-danger">*</span></label>
+                    <select asp-for="SubLocation.LocationId" asp-items="Model.Locations" class="form-control">
+                        <option value="">-- Select Location --</option>
+                    </select>
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <span asp-validation-for="SubLocation.LocationId" class="text-danger"></span>
+                </div>
+
+                <!-- Sub Location -->
+                <div class="col-md-6">
+                    <label>Sub Location <span class="text-danger">*</span></label>
+                    <input asp-for="SubLocation.SubLocationName" class="form-control" placeholder="Enter Sub Location" />
+                    <span asp-validation-for="SubLocation.SubLocationName" class="text-danger"></span>
+                </div>
+
+                <!-- Remarks -->
+                <div class="col-md-12">
+                    <label>Remarks</label>
+                    <textarea asp-for="SubLocation.Remarks" class="form-control"></textarea>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5">Add Sub Location</button>
+            </div>
+
+        </form>
+    </div>
+    @* @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["Success"]
+        </div>
+    } *@
+    <!-- LIST -->
+    <div class="card mt-4 shadow p-3">
+        <h5 class="text-center">Sub Location List</h5>
+
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Location</th>
+                    <th>Sub Location</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SubLocationList != null && Model.SubLocationList.Count > 0)
+                {
+                    int i = 1;
+                    foreach (var item in Model.SubLocationList)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@item.Location?.LocationName</td>
+                            <td>@item.SubLocationName</td>
+                            <td>@item.Remarks</td>
+                        </tr>
+                        i++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">No Data Found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

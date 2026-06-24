@@ -1,0 +1,417 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.IssueAssetModel
+
+<form method="post"
+      enctype="multipart/form-data">
+
+    <div class="card p-4">
+
+        <h2 class="text-center text-info mb-4">
+            Add Issue Assets
+        </h2>
+
+        <!-- SUCCESS MESSAGE -->
+
+        @if (TempData["Success"] != null)
+        {
+            <div id="successAlert"
+                 class="alert alert-success text-center">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Issued To</label>
+
+                <select asp-for="IssueMaster.IssuedTo"
+                        class="form-control">
+
+                    <option value="">
+                        -- Select Option --
+                    </option>
+
+                    <option value="Employee">
+                        Employee
+                    </option>
+
+                    <option value="Department">
+                        Department
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label>Select Employee</label>
+
+                <select asp-for="IssueMaster.EmployeeId"
+                        asp-items="Model.Employees"
+                        class="form-control">
+
+                    <option value="">
+                        -- Select Employee --
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <!-- ASSET ENTRY -->
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>Asset Type</label>
+
+                <select id="assetType"
+                        class="form-control">
+
+                    <option value="">
+                        -- Select Asset Type --
+                    </option>
+
+                    @foreach (var item in Model.AssetTypes)
+                    {
+                        <option value="@item.Text">
+                            @item.Text
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label>Make</label>
+
+               
+
+                    <select id="make" class="form-control">
+                        <option value="">-- Select Make --</option>
+                    </select>
+
+             
+
+            </div>
+
+            <div class="col-md-3">
+                <label>Model</label>
+
+                    <select id="model" class="form-control">
+                        <option value="">-- Select Model --</option>
+                    </select>
+
+
+            </div>
+
+            <div class="col-md-3">
+                <label>Serial No</label>
+
+                <input type="text"
+                       id="serialNo"
+                       class="form-control" />
+            </div>
+
+        </div>
+
+        <br />
+
+        <div class="row">
+
+            <div class="col-md-3">
+                <label>SAP Asset ID</label>
+
+                <input type="text"
+                       id="sapAssetId"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label>Standby/Replacement</label>
+
+                <input type="text"
+                       id="standby"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label>Common</label>
+
+                <input type="text"
+                       id="common"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label>Remarks</label>
+
+                <textarea id="remarks"
+                          class="form-control">
+                </textarea>
+            </div>
+
+            <div class="col-md-3 d-flex align-items-end">
+
+                <button type="button"
+                        class="btn btn-primary"
+                        onclick="addRow()">
+
+                    ADD
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <!-- TABLE -->
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>#</th>
+                    <th>Asset Type</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Serial No</th>
+                    <th>SAP Asset ID</th>
+                    <th>Standby</th>
+                    <th>common</th>
+                   
+                    <th>Remarks</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="assetTableBody">
+            </tbody>
+
+        </table>
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <label>
+                    Upload Requisition
+                </label>
+
+                <input type="file"
+                       asp-for="RequisitionFile"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+        <br />
+
+        <div class="text-center">
+
+            <button type="submit"
+                    class="btn btn-success px-5">
+
+                Issue Asset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+@section Scripts 
+{
+        <script>
+
+            let count = 0;
+
+            function addRow()
+            {
+                let assetType = $("#assetType").val();
+                let make = $("#make").val();
+                let model = $("#model").val();
+                let serialNo = $("#serialNo").val();
+                let sapAssetId = $("#sapAssetId").val();
+                let standby = $("#Standby/Replacement");
+                let common = $("#Common");
+               
+                let remarks = $("#remarks").val();
+
+                let row = `
+                <tr>
+
+                    <td>${count + 1}</td>
+
+                    <td>
+                        ${assetType}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].AssetType"
+                               value="${assetType}" />
+                    </td>
+
+                    <td>
+                        ${make}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].MakeName"
+                               value="${make}" />
+                    </td>
+
+                    <td>
+                        ${model}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].ModelName"
+                               value="${model}" />
+                    </td>
+
+                    <td>
+                        ${serialNo}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].SerialNo"
+                               value="${serialNo}" />
+                    </td>
+
+                    <td>
+                        ${sapAssetId}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].SapAssetId"
+                               value="${sapAssetId}" />
+                    </td>
+                    <td>
+                        ${standby}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].standby"
+                               value="${standby}" />
+                    </td>
+
+                    <td>
+                        ${common}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].common"
+                               value="${common}" />
+                    </td>
+
+                   
+
+                    <td>
+                        ${remarks}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].Remarks"
+                               value="${remarks}" />
+                    </td>
+
+                    <td>
+
+                        <button type="button"
+                                class="btn btn-danger"
+                                onclick="removeRow(this)">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+                `;
+
+                $("#assetTableBody").append(row);
+
+                count++;
+            }
+
+            function removeRow(btn)
+            {
+                $(btn).closest("tr").remove();
+            }
+
+            // AUTO HIDE SUCCESS MESSAGE
+
+            setTimeout(function () {
+
+                let alertBox =
+                    document.getElementById("successAlert");
+
+                if (alertBox)
+                {
+                    alertBox.style.display = "none";
+                }
+
+            }, 3000);
+    
+
+
+               $("#assetType").change(function () 
+            {
+
+                var assetType = $(this).val();
+
+                $("#make").empty();
+                $("#model").empty();
+
+                $.get(
+                    "/Admin/IssueAsset?handler=Makes&assetType=" + assetType,
+                    function (data)
+                    {
+                        $("#make").append(
+                            '<option value="">-- Select Make --</option>'
+                        );
+
+                        $.each(data, function (i, item)
+                        {
+                            $("#make").append(
+                                '<option value="' + item + '">' + item + '</option>'
+                            );
+                        });
+                    });
+            });
+
+            //change make and model
+
+            $("#make").change(function ()
+            {
+                var assetType = $("#assetType").val();
+                var make = $("#make").val();
+
+                $("#model").empty();
+
+                $.get(
+                    "/Admin/IssueAsset?handler=Models&assetType="
+                    + assetType +
+                    "&make=" +
+                    make,
+
+                    function (data)
+                    {
+                        $("#model").append(
+                            '<option value="">-- Select Model --</option>'
+                        );
+
+                        $.each(data, function (i, item)
+                        {
+                            $("#model").append(
+                                '<option value="' + item + '">' + item + '</option>'
+                            );
+                        });
+                    });
+            });
+
+        </script>
+}

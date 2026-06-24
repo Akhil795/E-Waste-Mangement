@@ -1,0 +1,120 @@
+﻿@* Create User *@
+
+@page
+@model E_Waste_Management.Pages.Admin.CreateUserModel
+
+<div class="container mt-5">
+
+    <div class="card col-md-5 mx-auto">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4">Create User</h4>
+            @if(TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <form method="post">
+
+                @* <input asp-for="User.Username" class="form-control mb-2" placeholder="Username" /> *@
+                <input asp-for="User.Username" class="form-control mb-2" placeholder="Username"
+                       oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')" />
+                <span asp-validation-for="User.Username" class="text-danger"></span>
+
+                @* <input asp-for="User.Mobile" class="form-control mb-2" placeholder="Mobile"maxlength="12"/> *@
+                <input asp-for="User.Mobile" class="form-control mb-2" maxlength="12" placeholder="Mobile"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                <span asp-validation-for="User.Mobile" class="text-danger"></span>
+
+                @* <input asp-for="User.Name" class="form-control mb-2" placeholder="Name" /> *@
+                <input asp-for="User.Name" class="form-control mb-2" placeholder="Full Name"
+                       oninput="this.value = this.value.replace(/[^a-zA-Z ]/g, '')" />
+                <span asp-validation-for="User.Name" class="text-danger"></span>
+
+              @*   <input asp-for="User.Email" class="form-control mb-2" placeholder="Email" />
+                <span asp-validation-for="User.Email" class="text-danger"></span> *@
+                <div class="form-group">
+                    
+                    <input asp-for="User.Email" placeholder="Email"
+                           type="email"
+                           class="form-control"
+                           pattern="^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                           title="Enter valid email (example: abc@gmail.com)" />
+                    <span asp-validation-for="User.Email" class="text-danger"></span>
+                </div>
+
+                <select asp-for="User.Role" class="form-control mb-2">
+                    <option value="">-- Select Role --</option>
+                    <option>Admin</option>
+                    <option>User</option>
+                </select>
+
+                @* <input asp-for="User.Password" type="password" class="form-control mb-3" placeholder="Password" /> *@
+                <input asp-for="User.Password" type="password" class="form-control mb-3" placeholder="Password"
+                       oninput="this.value = this.value.replace(/\s/g, '')" />
+
+                @* <div class="form-group">
+                    <label>Username</label>
+                    <input asp-for="User.Username" class="form-control mb-2" placeholder="UserName" />
+                    <span asp-validation-for="User.Username" class="text-danger"></span>
+                </div>
+               
+                <div class="form-group">
+                    <label>Mobile</label>
+                    <input asp-for="User.Mobile" class="form-control mb-2" placeholder="" />
+                </div>
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input asp-for="User.Name" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input asp-for="User.Email" class="form-control" />
+                    <span asp-validation-for="User.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+                    <select asp-for="User.Role" class="form-control">
+                        <option value="">-- Select Role --</option>
+                        <option>Admin</option>
+                        <option>User</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input asp-for="User.Password" type="password" class="form-control"/>
+                </div> *@
+                
+
+                <button type="submit" class="btn btn-primary">Create</button>
+                @* <button type="submit" class="btn btn-primary w-100">Create</button> *@
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+       
+
+@section Scripts 
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    @* <script>
+        function onlyLetters(input) {
+            input.value = input.value.replace(/[^a-zA-Z ]/g, '');
+        }
+
+        function onlyNumbers(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+        }
+    </script> *@
+    
+}   

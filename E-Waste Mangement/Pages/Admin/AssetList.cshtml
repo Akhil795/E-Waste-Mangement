@@ -1,0 +1,295 @@
+﻿
+
+@page
+@model E_Waste_Management.Pages.Admin.AssetListModel
+
+<h3 class="mb-4">Asset List</h3>
+
+<div class="table-responsive">
+
+    @* <table id="assetTable"
+           class="table table-bordered table-striped"> *@
+        <table id="assetTable" class="table table-bordered">
+
+        <thead class="table-light">
+
+            <tr>
+                <th></th>
+                <th>S.no.</th>
+                <th>Asset Type</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Serial No</th>
+                <th>Store</th>
+                <th>Cpmpany Code</th>
+                <th>Plant Code</th>
+                <th>SAP Asset ID</th>
+                <th>Remark</th>
+                <th>Asset Image</th>
+                <th>Serial No. Image</th>
+                <th>QR Code Image</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model.Assets)
+            {
+                <tr>
+
+                    <!-- PLUS BUTTON -->
+                    <td>
+
+                        <button class="btn btn-sm btn-primary toggle-btn"
+                                data-id="@item.Id">
+
+                            +
+
+                        </button>
+
+                    </td>
+
+                    @* <td>@item.Id</td> *@
+                    <td>@(Model.Assets.IndexOf(item) + 1)</td>
+                    <td>@item.AssetName</td>
+                    <td>@item.Make</td>
+                    <td>@item.Model</td>
+                    <td>@item.SerialNo</td>
+                    <td>@item.Store?.StoreName</td>
+                    <td>@item.CompanyCode</td>
+                    <td>@item.PlantCode</td>
+                    <td>@item.SapAssetId</td>
+                    <td>@item.Remarks</td>
+
+                    <!-- IMAGE -->
+                    <td>
+
+                        @if (!string.IsNullOrEmpty(item.AssetImage))
+                        {
+                            <a href="@item.AssetImage"
+                               target="_blank"
+                               class="btn btn-sm btn-primary">
+
+                                View
+
+                            </a>
+
+                            <br />
+
+                            <a href="@item.AssetImage"
+                               download
+                               class="btn btn-sm btn-success mt-1">
+
+                                Download
+
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+
+                                NOT UPLOADED!
+
+                            </span>
+                        }
+
+                    </td>
+                    @* Serial Image *@
+                    <td>
+
+                        @if (!string.IsNullOrEmpty(item.SerialImage))
+                        {
+                            <a href="@item.SerialImage"
+                               target="_blank"
+                               class="btn btn-sm btn-primary">
+
+                                View
+
+                            </a>
+
+                            <br />
+
+                            <a href="@item.SerialImage"
+                               download
+                               class="btn btn-sm btn-success mt-1">
+
+                                Download
+
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+
+                                NOT UPLOADED!
+
+                            </span>
+                        }
+
+                    </td>
+                    @* QR image *@
+                    <td>
+
+                        @if (!string.IsNullOrEmpty(item.QrImage))
+                        {
+                            <a href="@item.QrImage"
+                               target="_blank"
+                               class="btn btn-sm btn-primary">
+
+                                View
+
+                            </a>
+
+                            <br />
+
+                            <a href="@item.QrImage"
+                               download
+                               class="btn btn-sm btn-success mt-1">
+
+                                Download
+
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+
+                                NOT UPLOADED!
+
+                            </span>
+                        }
+
+                    </td>
+
+
+                </tr>
+                <!-- HIDDEN DETAILS ROW , this show after clicking on + button-->
+                <tr class="details-row"
+                    id="details-@item.Id"
+                    style="display:none; background:#f8f9fa;">
+
+                    <td colspan="13">
+
+                        <div class="p-3">
+
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <b>Store :</b>
+                                    @item.Store?.StoreName
+                                </div>
+
+                                <div class="col-md-4">
+                                    <b>Remarks :</b>
+                                    @item.Remarks
+                                </div>
+
+                                <div class="col-md-4">
+                                    <b>Acquisition :</b>
+                                    @item.Acquisition
+                                </div>
+
+                            </div>
+
+                            <hr />
+
+                            <div class="row">
+
+                                <div class="col-md-4">
+
+                                    <b>Action :</b>
+
+                                    <br />
+
+                                    @* <a asp-page="/Admin/EditAsset"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a> *@
+                                    <a asp-page="/Admin/Asset"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a>
+
+                                    <a asp-page="/Admin/DeleteAsset"
+                                       asp-route-id="@item.Id" 
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this asset?')">
+
+                                          Delete
+
+                                    </a>
+                                   
+
+                                    <a asp-page="/Admin/TransferAsset"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-info btn-sm">
+
+                                        Transfer
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            
+
+                        </div>
+
+                    </td>
+
+                </tr>
+                
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+@section Scripts 
+{
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#assetTable').DataTable();
+
+        });
+
+        $(document).on('click', '.toggle-btn', function () {
+
+            var id = $(this).data('id');
+
+            $('#details-' + id).toggle();
+
+            if ($(this).text().trim() == '+')
+            {
+                $(this).text('-');
+            }
+            else
+            {
+                $(this).text('+');
+            }
+
+        });
+
+    </script>
+
+}
+@* 
+<link rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> *@

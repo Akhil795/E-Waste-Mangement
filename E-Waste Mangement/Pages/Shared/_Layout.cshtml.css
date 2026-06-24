@@ -1,0 +1,40 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+body {
+    overflow: hidden;
+}
+
+/* FIX NAVBAR */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 250px; /* sidebar width */
+    right: 0;
+    height: 57px;
+    z-index: 1030;
+}
+
+/* FIX SIDEBAR */
+.main-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* FIX CONTENT */
+.content-wrapper {
+    margin-left: 250px;
+    margin-top: 57px; /* navbar height */
+    height: calc(100vh - 57px);
+    overflow-y: auto;
+    padding: 15px;
+}
+
+/* REMOVE EXTRA WRAPPER SCROLL */
+.wrapper {
+    overflow: hidden;
+}

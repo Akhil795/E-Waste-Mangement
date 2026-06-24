@@ -1,0 +1,234 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.AssetModel
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Asset.Id" />
+
+    <div class="container mt-4">
+        <div class="card p-4 shadow">
+
+            <h3 class="text-center text-info mb-4">Assets</h3>
+
+            <div class="row g-3">
+
+                <!-- Images -->
+                <div class="col-md-4">
+                    <label>Asset Image</label>
+                    <input type="file" asp-for="AssetImage" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Serial No. Image</label>
+                    <input type="file" asp-for="SerialImage" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>QR Code Image</label>
+                    <input type="file" asp-for="QrImage" class="form-control" />
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label>Asset Type *</label>
+
+                    <select asp-for="Asset.AssetTypeId"
+                            asp-items="Model.AssetTypeList"
+                            class="form-control"
+                            @* id="assetDropdown"> *@
+                            id="assetTypeDropdown">
+                    @* <select asp-for="Asset.AssetName"
+                                asp-items="Model.AssetTypeList"
+                                class="form-control"
+                                id="assetTypeDropdown"> *@
+
+                        <option value="">-- Select Asset Type --</option>
+
+                    </select>
+
+                    <span asp-validation-for="Asset.AssetTypeId"
+                          class="text-danger"></span>
+
+                </div>
+
+                @*     <span asp-validation-for="Asset.AssetTypeId"
+                          class="text-danger"></span>
+                </div> *@
+
+                <div class="col-md-3">
+                    <label>Make *</label>
+
+                    <select id="makeDropdown"
+                            asp-for="Asset.Make"
+                            class="form-control">
+
+                        <option value="">-- Select Make --</option>
+
+                    </select>
+
+                    <span asp-validation-for="Asset.Make"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Model *</label>
+
+                    <select id="modelDropdown"
+                            asp-for="Asset.Model"
+                            class="form-control">
+
+                        <option value="">-- Select Model --</option>
+
+                    </select>
+
+                    <span asp-validation-for="Asset.Model"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Store *</label>
+                    <select asp-for="Asset.StoreId" asp-items="Model.Stores" class="form-control">
+                        <option value="">-- Select Store --</option>
+                    </select>
+                    <span asp-validation-for="Asset.StoreId" class="text-danger"></span>
+                </div>
+
+                <!-- Inputs -->
+                <div class="col-md-3">
+                    <label>Serial No *</label>
+                    <input asp-for="Asset.SerialNo" class="form-control" />
+                    <span asp-validation-for="Asset.SerialNo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Company Code *</label>
+                    <input asp-for="Asset.CompanyCode" class="form-control" />
+                    <span asp-validation-for="Asset.CompanyCode" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label>Capitalized Plant Code *</label>
+                    <input asp-for="Asset.PlantCode" class="form-control" />
+                    <span asp-validation-for="Asset.PlantCode" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-3">
+                    <label>SAP Asset ID *</label>
+                    <input asp-for="Asset.SapAssetId" class="form-control" />
+                    <span asp-validation-for="Asset.SapAssetId" class="text-danger"></span>
+                </div>
+
+                <!-- Optional -->
+                <div class="col-md-6">
+                    <label>Acquisition</label>
+                    <textarea asp-for="Asset.Acquisition" class="form-control"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Remarks</label>
+                    <textarea asp-for="Asset.Remarks" class="form-control"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center mt-3">
+
+                @if (Model.Asset != null && Model.Asset.Id > 0)
+                {
+                    <button type="submit"
+                            class="btn btn-warning px-4">
+
+                        Update Asset
+
+                    </button>
+                }
+                else
+                {
+                    <button type="submit"
+                            class="btn btn-success px-4">
+
+                        Add Asset
+
+                    </button>
+                }
+
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<form method="get" asp-page="/Admin/AssetList">
+    <button type="submit" class="btn btn-primary mt-3">
+        View Asset List
+    </button>
+</form>
+
+<!-- VALIDATION -->
+@section Scripts 
+{
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+
+   
+        $("#assetTypeDropdown").change(function () {
+
+            var assetTypeId = $(this).val();
+
+            $.get("/Admin/Asset?handler=Makes",
+                { id: assetTypeId },
+
+                function (data) {
+
+                    $("#makeDropdown").empty();
+
+                    $("#makeDropdown").append(
+                        '<option value="">-- Select Make --</option>'
+                    );
+
+                    $.each(data, function (i, item) {
+
+                        $("#makeDropdown").append(
+                            '<option value="' + item + '">' + item + '</option>'
+                        );
+
+                    });
+
+                });
+
+        });
+
+        // LOAD MODEL
+        $("#makeDropdown").change(function () {
+
+            var make = $(this).val();
+
+            $.get("/Admin/Asset?handler=Models",
+                { make: make },
+
+                function (data) {
+
+                    $("#modelDropdown").empty();
+
+                    $("#modelDropdown").append(
+                        '<option value="">-- Select Model --</option>'
+                    );
+
+                    $.each(data, function (i, item) {
+
+                        $("#modelDropdown").append(
+                            '<option value="' + item + '">' + item + '</option>'
+                        );
+
+                    });
+
+                });
+
+        });
+
+    </script>
+}
+
+

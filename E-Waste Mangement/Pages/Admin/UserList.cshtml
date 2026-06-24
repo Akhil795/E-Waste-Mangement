@@ -1,0 +1,91 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.UserListModel
+
+<h3 class="text-center text-success">Users List</h3>
+
+<div class="card">
+    <div class="card-body">
+
+        <!-- ✅ Correct Excel Download -->
+        @* <a asp-page-handler="Export" class="btn btn-success mb-3">
+            Download Excel
+        </a> *@
+        <a asp-page="./Userlist" asp-page-handler="ExportExcel" class="btn btn-success mb-3 ">
+            Download Excel
+        </a>
+
+        <table id="userTable" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    int i = 1;
+                    foreach (var user in Model.Users)
+                    {
+                        <tr>
+                            <td>@i</td>
+                            <td>@user.Name</td>
+                            <td>@user.Mobile</td>
+                            <td>@user.Email</td>
+                            <td>@user.Username</td>
+                            <!--<td>@user.Password</td>-->
+                            <td>
+                                <span class="pwd">******</span>
+                                <button type="button"
+                                        class="btn btn-link text-danger p-0"
+                                        onclick="togglePwd(this, '@user.Password')">
+                                    View
+                                </button>
+                            </td>
+                            <td>@user.Role</td>
+                        </tr>
+                        i++;
+                    }
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+@* for search icon *@
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#userTable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                lengthMenu: [5, 10, 25, 50],
+                pageLength: 5
+            });
+        });
+        //To Hide Password
+        function togglePwd(btn, password) {
+        let span = btn.previousElementSibling;
+
+        if (span.innerText === "******") {
+        span.innerText = password;
+        btn.innerText = "Hide";
+        } else {
+        span.innerText = "******";
+        btn.innerText = "View";
+        }
+        }
+    </script>
+}

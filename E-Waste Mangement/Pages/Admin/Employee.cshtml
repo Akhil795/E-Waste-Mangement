@@ -1,0 +1,759 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.EmployeeModel
+
+<div class="container mt-4">
+
+    <!-- for popup -->
+
+    @if (TempData["Success"] != null)
+    {
+        <div id="toastMsg"
+             style="
+            position:fixed;
+            top:20px;
+            right:20px;
+            z-index:9999;
+            background:#28a745;
+            color:white;
+            padding:15px 25px;
+            border-radius:8px;
+            box-shadow:0 4px 10px rgba(0,0,0,.3);">
+
+            @TempData["Success"]
+
+        </div>
+    }
+
+    <!-- 🔹 TOP SECTION -->
+    <h3 class="text-center text-info">Employees</h3>
+
+    <div class="card p-3 mb-4">
+        <div class="row">
+            <div class="col-md-6 d-flex align-items-end">
+                <label>Employment Type <span class="text-danger">*</span></label> 
+
+              
+                <select id="employmentType"
+                        class="form-control">
+
+                    <option value="">--Select Option --</option>
+
+                    @foreach (var item in Model.EmployeeTypeList)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+
+                </select>
+
+                <small id="empError" class="text-danger d-block" style="height:18px;"></small>
+            </div>
+            
+            <div class="col-md-6 d-flex align-items-end">
+                <button type="button" class="btn btn-success"
+                        onclick="openEmployeeModal()">
+                    Add Employee
+                </button>
+            </div>
+        </div>
+    </div> 
+   
+    @* To download Employee list  // <td>@i</td> *@
+    <div class="card p-3 mt-4 table-responsive">
+        @* <h4 class="text-success text-center mb-3">Employee List</h4> *@
+        <h4 class="text-success text-center mb-3">
+            Gail Employee List
+        </h4>
+
+        @* for search icon *@
+
+        <div class="mb-2 text-end">
+            <input type="text"
+                   id="gailSearch"
+                   class="form-control"
+                   placeholder="Search..."
+                   style="width:250px; display:inline-block;">
+        </div>
+
+        @* <a asp-page="./Employee" asp-page-handler="ExportExcel" class="btn btn-success w-10 ">
+            Download Excel
+        </a> *@
+        <div class="mb-4">
+            <a asp-page="./Employee"
+               asp-page-handler="ExportExcel"
+               class="btn btn-success px-4">
+                Download Excel
+            </a>
+        </div>
+
+       
+      
+        <table class="table table-bordered table-striped" id="gailTable">
+            <thead>
+                <tr>
+
+                    <th></th>
+                    <th>S.No.</th>
+                    <th>Employment Type</th>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>CPF</th>
+                    <th>Grade</th>
+                    <th>Date of Birth</th>
+                    <th>Date of Joining</th>
+                    <th>Location</th>
+                    <th>Sub Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    int i = 1;
+                    // foreach (var emp in Model.EmployeeList)
+                    @foreach (var emp in Model.GailEmployeeList)
+                    {
+                        <tr>
+                            <td>
+
+                                <button class="btn btn-sm btn-primary toggle-btn"
+                                        data-id="@emp.Id">
+
+                                    +
+
+                                </button>
+
+                            </td>
+                            
+                            <td>@(Model.EmployeeList.IndexOf(emp) + 1)</td>
+                            <td>@emp.EmployeeType?.EmployeeTypeName</td>
+                            <td>@emp.Name</td>
+                            <td>@emp.Designation</td>
+                            <td>@emp.Department</td>
+                            <td>@emp.Email</td>
+                            <td>@emp.Mobile</td>
+                            <td>@emp.CPFNo</td>
+                            <td>@emp.Grade</td>
+                            <td>@emp.DateOfBirth</td>
+                            <td>@emp.JoiningDate</td>
+                            <td>@emp.Location?.LocationName</td>
+                            <td>@emp.SubLocation?.SubLocationName</td>
+                        </tr>
+                        i++;
+                        <!-- HIDDEN DETAILS ROW , this show after clicking on + button-->
+                        <tr class="details-row"
+                            id="details-@emp.Id"
+                            style="display:none; background:#f8f9fa;">
+
+                            <td colspan="13">
+
+                                <div class="p-3">
+                                <!--
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+                                            <b>Store :</b>
+                                            @emp.
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <b>Remarks :</b>
+                                            
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <b>Acquisition :</b>
+                                            
+                                        </div>
+
+                                    // </div>
+                                    -->
+                                    <hr />
+
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+
+                                            <b>Action :</b>
+
+                                            <br />
+
+                                            @* <a asp-page="/Admin/EditAsset"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a> *@
+                                            <a asp-page="/Admin/Employee"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-warning btn-sm">
+
+                                                Edit
+
+                                            </a>
+
+                                            <a asp-page="/Admin/Employee"
+                                               asp-page-handler="Delete"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Are you sure you want to delete this employee?')">
+                                                Delete
+                                            </a>
+
+                                            <a asp-page="/Admin/TransferAsset"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-info btn-sm">
+
+                                                Transfer
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                            
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- second table-->
+
+    <div class="card p-3 mt-4 table-responsive">
+        @* <h4 class="text-success text-center mb-3">Employee List</h4> *@
+        <h4 class="text-primary text-center mt-5 mb-3">
+            Other Employee List
+        </h4>
+        <div class="mb-2 text-end">
+            <input type="text"
+                   id="commonSearch"
+                   class="form-control"
+                   placeholder="Search..."
+                   style="width:250px; display:inline-block;">
+        </div>
+
+        @* <a asp-page="./Employee" asp-page-handler="ExportExcel" class="btn btn-success w-10 ">
+            Download Excel
+        </a> *@
+        <div class="mb-4">
+            <a asp-page="./Employee"
+               asp-page-handler="ExportExcel"
+               class="btn btn-success px-4">
+                Download Excel
+            </a>
+        </div>
+
+       
+
+        <table class="table table-bordered table-striped" id="commonTable">
+            <thead>
+                <tr>
+
+                    <th></th>
+                    <th>S.No.</th>
+                    <th>Employment Type</th>
+                    <th>Name</th>
+                    <th>Designation</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>CPF</th>
+                    <th>Grade</th>
+                    <th>Date of Birth</th>
+                    <th>Date of Joining</th>
+                    <th>Location</th>
+                    <th>Sub Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    int j = 1;
+                    // foreach (var emp in Model.EmployeeList)
+                    // @foreach (var emp in Model.GailEmployeeList)
+                    @foreach (var emp in Model.CommonEmployeeList)
+                    {
+                        <tr>
+                            <td>
+
+                                <button class="btn btn-sm btn-primary toggle-btn"
+                                        data-id="@emp.Id">
+
+                                    +
+
+                                </button>
+
+                            </td>
+
+                            <td>@(Model.EmployeeList.IndexOf(emp) + 1)</td>
+                            <td>@emp.EmployeeType?.EmployeeTypeName</td>
+                            <td>@emp.Name</td>
+                            <td>@emp.Designation</td>
+                            <td>@emp.Department</td>
+                            <td>@emp.Email</td>
+                            <td>@emp.Mobile</td>
+                            <td>@emp.CPFNo</td>
+                            <td>@emp.Grade</td>
+                            <td>@emp.DateOfBirth</td>
+                            <td>@emp.JoiningDate</td>
+                            <td>@emp.Location?.LocationName</td>
+                            <td>@emp.SubLocation?.SubLocationName</td>
+                        </tr>
+                        j++;
+                        <!-- HIDDEN DETAILS ROW , this show after clicking on + button-->
+                        <tr class="details-row"
+                            id="details-@emp.Id"
+                            style="display:none; background:#f8f9fa;">
+
+                            <td colspan="13">
+
+                                <div class="p-3">
+                                    <!--
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+                                            <b>Store :</b>
+                                            @emp.
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <b>Remarks :</b>
+
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <b>Acquisition :</b>
+
+                                        </div>
+
+                                    // </div>
+                                    -->
+                                    <hr />
+
+                                    <div class="row">
+
+                                        <div class="col-md-4">
+
+                                            <b>Action :</b>
+
+                                            <br />
+
+                                            @* <a asp-page="/Admin/EditAsset"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        Edit
+
+                                    </a> *@
+                                            <a asp-page="/Admin/Employee"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-warning btn-sm">
+
+                                                Edit
+
+                                            </a>
+
+                                            <a asp-page="/Admin/Employee"
+                                               asp-page-handler="Delete"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-danger btn-sm"
+                                               onclick="return confirm('Are you sure you want to delete this employee?')">
+                                                Delete
+                                            </a>
+
+                                            <a asp-page="/Admin/TransferAsset"
+                                               asp-route-id="@emp.Id"
+                                               class="btn btn-info btn-sm">
+
+                                                Transfer
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                            
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- 🔥 Employee Modal -->
+    <div class="modal fade" id="employeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <!-- 🔹 HEADER -->
+                <div class="modal-header justify-content-center">
+                    <h4 class="modal-title text-success fw-bold">Add Employee</h4>
+                    <button type="button" class="btn-close position-absolute end-0 me-3"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- 🔹 BODY -->
+                <div class="modal-body">
+
+                    <form method="post">
+                    
+                        <input type="hidden"
+                               asp-for="Employee.EmployeeTypeId"
+                               id="hiddenEmployeeTypeId" />
+                        
+                        <input type="hidden" asp-for="Employee.Id" /> 
+
+                        <div class="row g-3">
+
+                            <!-- Name -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.Name"
+                                       class="form-control"
+                                       placeholder="Enter Name"
+                                       onkeypress="return onlyLetters(event)" />
+
+                                <span asp-validation-for="Employee.Name" class="text-danger"></span>
+                            </div>
+
+                            <!-- Designation -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Designation <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.Designation"
+                                       class="form-control"
+                                       placeholder="Enter Designation"
+                                       onkeypress="return onlyLetters(event)" />
+
+                                <span asp-validation-for="Employee.Designation" class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Department -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.Department"
+                                       class="form-control"
+                                       placeholder="Enter Department"
+                                       onkeypress="return onlyLetters(event)" />
+
+                                <span asp-validation-for="Employee.Department" class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                                
+                                       <input asp-for="Employee.Email" placeholder="Email"
+                                       type="email"
+                                       class="form-control"
+                                       pattern="^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                       title="Enter valid email (example: abc@gmail.com)" />
+                                <span asp-validation-for="Employee.Email" class="text-danger"></span>
+                            </div>
+
+                            <!-- Mobile -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Mobile <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.Mobile"
+                                       class="form-control"
+                                       placeholder="Enter Mobile Number"
+                                       onkeypress="return onlyNumbers(event)"
+                                       maxlength="12"
+                                       minlength="10" />
+
+                                <span asp-validation-for="Employee.Mobile" class="text-danger"></span>
+                            </div>
+
+                            <!-- DOB -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Date of Birth </label>
+                                <input asp-for="Employee.DateOfBirth" type="date" class="form-control" />
+                            </div>
+
+                            <!-- CPF -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">CPF No <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.CPFNo"
+                                       class="form-control"
+                                       placeholder="Enter CPF Number"
+                                       onkeypress="return onlyNumbersCPF(event)"
+                                       maxlength="8" />
+
+                                <span asp-validation-for="Employee.CPFNo" class="text-danger"></span>
+                            </div>
+
+                            <!-- Grade -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Grade <span class="text-danger">*</span></label>
+                                <input asp-for="Employee.Grade" class="form-control" placeholder="Enter Grade" />
+                                <span asp-validation-for="Employee.Grade" class="text-danger"></span>
+                            </div>
+
+                            <!-- Joining -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Joining Date</label>
+                                <input asp-for="Employee.JoiningDate" type="date" class="form-control" />
+                            </div>
+
+                            <!-- Location -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Location <span class="text-danger">*</span>
+                                </label>
+
+                                <select id="locationDropdown" 
+                                        asp-for="Employee.LocationId"
+                                        asp-items="Model.Locations"
+                                        class="form-control">
+                                    <option value="">Select Location</option>
+                                </select>
+
+                                <span asp-validation-for="Employee.LocationId" class="text-danger"></span>
+                            </div>
+
+                            <!-- SubLocation -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Sub Location <span class="text-danger">*</span>
+                                </label>
+
+                                <select id="subLocationDropdown" 
+                                        asp-for="Employee.SubLocationId"
+                                        asp-items="Model.SubLocations"
+                                        class="form-control">
+                                    <option value="">Select Sub Location</option>
+                                </select>
+
+                                <span asp-validation-for="Employee.SubLocationId" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- 🔹 BUTTON 
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success px-4">Save</button>
+                        </div>-->
+                        @if (Model.Employee.Id > 0)
+                        {
+                            <button type="submit" class="btn btn-warning px-4">
+                                Update Employee
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-success px-4">
+                                Save Employee
+                            </button>
+                        }
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('#assetTable').DataTable();
+
+        });
+
+        $(document).on('click', '.toggle-btn', function () {
+
+            var id = $(this).data('id');
+
+            $('#details-' + id).toggle();
+
+            if ($(this).text().trim() == '+')
+            {
+                $(this).text('-');
+            }
+            else
+            {
+                $(this).text('+');
+            }
+
+        });
+
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            // 🔥 Load SubLocation based on Location
+            $('#locationDropdown').change(function () {
+
+                var locationId = $(this).val();
+                $('#subLocationDropdown').empty();
+
+                if (locationId) {
+                    $.get('/Admin/Employee?handler=SubLocations&locationId=' + locationId, function (data) {
+
+                        $('#subLocationDropdown').append('<option value="">-- Select Sub Location --</option>');
+
+                        $.each(data, function (i, item) {
+                            $('#subLocationDropdown').append('<option value="' + item.id + '">' + item.name + '</option>');
+                        });
+
+                    });
+                }
+            });
+
+        });
+    </script>
+
+    @* Need to Select Employee type *@
+
+    <script>
+
+        function openEmployeeModal() 
+        {
+
+            var empType = document.getElementById("employmentType").value;
+            var errorDiv = document.getElementById("empError");
+
+            if (empType === "") {
+                errorDiv.innerText = "⚠ Please select Employment Type first!";
+                return;
+            }
+
+            // set selected value into hidden field
+            document.getElementById("hiddenEmployeeTypeId").value = empType;
+
+            errorDiv.innerText = "";
+
+            $('#employeeModal').modal('show');
+        }
+
+    </script>
+    @* for Validation *@
+    <script>
+        function onlyLetters(e) {
+            var char = String.fromCharCode(e.which);
+            if (!/[A-Za-z\s]/.test(char)) return false;
+        }
+
+        function onlyNumbers(e) {
+            var char = String.fromCharCode(e.which);
+
+            if (!/[0-9]/.test(char)) return false;
+
+            // limit length to 12
+            if (e.target.value.length >= 12) return false;
+        }
+
+        function onlyNumbersCPF(e) {
+            var char = String.fromCharCode(e.which);
+
+            if (!/[0-9]/.test(char)) return false;
+
+            // limit to exactly 6 digits
+            if (e.target.value.length >= 8) return false;
+        }
+    </script>
+    @* To refresh *@
+    <script>
+        $('#employeeModal').on('hidden.bs.modal', function () {
+
+            // 🔹 Reset form fields
+            $(this).find('form')[0].reset();
+
+            // 🔹 Clear validation messages
+            $(this).find('.text-danger').html('');
+
+            // 🔹 Remove validation classes (red border etc.)
+            $(this).find('.input-validation-error').removeClass('input-validation-error');
+
+            // 🔹 Reset jQuery validation state
+            var form = $(this).find('form');
+            form.removeData('validator');
+            form.removeData('unobtrusiveValidation');
+            $.validator.unobtrusive.parse(form);
+        });
+    </script>
+
+    <!--for search-->
+
+    <script>
+
+        $("#gailSearch").on("keyup", function () {
+
+            var value = $(this).val().toLowerCase();
+
+            $("#gailTable tbody tr").filter(function () {
+
+                $(this).toggle(
+                    $(this).text().toLowerCase().indexOf(value) > -1
+                );
+
+            });
+
+        });
+
+        $("#commonSearch").on("keyup", function () {
+
+            var value = $(this).val().toLowerCase();
+
+            $("#commonTable tbody tr").filter(function () {
+
+                $(this).toggle(
+                    $(this).text().toLowerCase().indexOf(value) > -1
+                );
+
+            });
+
+        });
+
+    </script>
+   
+    @if (Model.Employee != null && Model.Employee.Id > 0)
+    {
+        <script>
+            $(document).ready(function () {
+                $('#employeeModal').modal('show');
+            });
+        </script>
+    }
+    <script>
+        $(document).ready(function () {
+
+            setTimeout(function () {
+                $("#toastMsg").fadeOut("slow");
+            }, 3000);
+
+        });
+    </script>
+    <!--
+    @if (TempData["Success"] != null)
+    {
+        <script>
+            alert('@TempData["Success"]');
+        </script>
+    }-->
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,120 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.DepartmentModel
+
+
+<div class="container-fluid">
+
+    <!-- 🔹 Add Department Card -->
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Department</h3>
+        </div>
+
+        <div class="card-body">
+
+          
+            <form method="post">
+                <input type="hidden" asp-for="Id" />
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label>Department <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Enter Department" asp-for="DeptName" />
+                            <span asp-validation-for="DeptName" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Add Department
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- 🔹 Department List -->
+    <div class="card card-success mt-4">
+        <div class="card-header">
+            <h3 class="card-title">Department List</h3>
+        </div>
+
+        <div class="card-body">
+
+            @* <table class="table table-bordered table-striped"> *@
+            <table id="deptTable" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Department</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Departments != null)
+
+                    {
+
+                        int i = 1;
+                        foreach (var dept in Model.Departments)
+                        {
+                            <tr>
+                                @* for Serial number *@
+                                <td>@i</td>
+                                @* <td>@dept</td> *@
+                                @* <td>@dept.Id</td> *@
+                                <td>@dept.DeptName</td>
+
+                                <td>
+                                    @* <button class="btn btn-success btn-sm">Edit</button> *@
+                                    @* <button class="btn btn-danger btn-sm">Delete</button> *@
+
+                                    @* to edit , it will go to textbar and then edit *@
+                                    <a asp-page-handler="Edit" asp-route-id="@dept.Id" class="btn btn-success btn-sm">
+                                        Edit
+                                    </a>
+                                    @* to work delete button & connect with DB *@
+                                    @* <form method="post" asp-page-handler="Delete" style="display:inline;"> *@
+                                    <form method="post" asp-page-handler="Delete" style="display:inline;" asp-antiforgery="true">
+                                        <input type="hidden" name="id" value="@dept.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            i++;
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        @* for search bar *@
+
+        $(document).ready(function () {
+            $('#deptTable').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "lengthMenu": [5, 10, 25, 50],
+                "pageLength": 5
+                 // responsive: true,
+                 // autoWidth: false
+            });
+        });
+    </script>
+}
