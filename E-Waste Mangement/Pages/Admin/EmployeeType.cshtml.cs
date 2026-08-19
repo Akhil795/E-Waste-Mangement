@@ -37,6 +37,7 @@ namespace E_Waste_Management.Pages.Admin
 
         public IActionResult OnPost()
         {
+            Console.WriteLine("Employee OnPost Called");
             LoadData();
 
             if (!ModelState.IsValid)

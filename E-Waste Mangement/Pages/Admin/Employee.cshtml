@@ -1,6 +1,5 @@
 ﻿@page
 @model E_Waste_Management.Pages.Admin.EmployeeModel
-
 <div class="container mt-4">
 
     <!-- for popup -->
@@ -25,38 +24,44 @@
     }
 
     <!-- 🔹 TOP SECTION -->
+
     <h3 class="text-center text-info">Employees</h3>
 
-    <div class="card p-3 mb-4">
+
+    <div class="card shadow p-3 mb-4">
+
         <div class="row">
-            <div class="col-md-6 d-flex align-items-end">
-                <label>Employment Type <span class="text-danger">*</span></label> 
 
-              
-                <select id="employmentType"
-                        class="form-control">
+            <div class="col-md-6">
 
-                    <option value="">--Select Option --</option>
+                <label><b>Employment Type <span class="text-danger">*</span></b></label>
 
-                    @foreach (var item in Model.EmployeeTypeList)
-                    {
-                        <option value="@item.Value">@item.Text</option>
-                    }
+                <select id="employeeType"
+                        class="form-control"
+                        asp-items="Model.EmployeeTypeList">
+
+                    <option value="">-- Select Employment Type --</option>
 
                 </select>
 
-                <small id="empError" class="text-danger d-block" style="height:18px;"></small>
             </div>
-            
-            <div class="col-md-6 d-flex align-items-end">
-                <button type="button" class="btn btn-success"
-                        onclick="openEmployeeModal()">
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button type="button"
+                        id="btnAddEmployee"
+                        class="btn btn-success">
+
                     Add Employee
+
                 </button>
+
             </div>
+
         </div>
-    </div> 
-   
+
+    </div>
+
     @* To download Employee list  // <td>@i</td> *@
     <div class="card p-3 mt-4 table-responsive">
         @* <h4 class="text-success text-center mb-3">Employee List</h4> *@
@@ -79,14 +84,14 @@
         </a> *@
         <div class="mb-4">
             <a asp-page="./Employee"
-               asp-page-handler="ExportExcel"
-               class="btn btn-success px-4">
-                Download Excel
+               asp-page-handler="ExportGailExcel"
+               class="btn btn-success">
+                Download GAIL Excel
             </a>
         </div>
 
-       
-      
+
+
         <table class="table table-bordered table-striped" id="gailTable">
             <thead>
                 <tr>
@@ -126,7 +131,7 @@
 
                             </td>
                             
-                            <td>@(Model.EmployeeList.IndexOf(emp) + 1)</td>
+                            <td>@i</td>
                             <td>@emp.EmployeeType?.EmployeeTypeName</td>
                             <td>@emp.Name</td>
                             <td>@emp.Designation</td>
@@ -135,8 +140,8 @@
                             <td>@emp.Mobile</td>
                             <td>@emp.CPFNo</td>
                             <td>@emp.Grade</td>
-                            <td>@emp.DateOfBirth</td>
-                            <td>@emp.JoiningDate</td>
+                            <td>@emp.DateOfBirth?.ToString("dd-MM-yyyy")</td>
+                            <td>@emp.JoiningDate?.ToString("dd-MM-yyyy")</td>
                             <td>@emp.Location?.LocationName</td>
                             <td>@emp.SubLocation?.SubLocationName</td>
                         </tr>
@@ -149,26 +154,7 @@
                             <td colspan="13">
 
                                 <div class="p-3">
-                                <!--
-                                    <div class="row">
-
-                                        <div class="col-md-4">
-                                            <b>Store :</b>
-                                            @emp.
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <b>Remarks :</b>
-                                            
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <b>Acquisition :</b>
-                                            
-                                        </div>
-
-                                    // </div>
-                                    -->
+                           
                                     <hr />
 
                                     <div class="row">
@@ -179,13 +165,6 @@
 
                                             <br />
 
-                                            @* <a asp-page="/Admin/EditAsset"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-warning btn-sm">
-
-                                        Edit
-
-                                    </a> *@
                                             <a asp-page="/Admin/Employee"
                                                asp-route-id="@emp.Id"
                                                class="btn btn-warning btn-sm">
@@ -242,14 +221,11 @@
                    style="width:250px; display:inline-block;">
         </div>
 
-        @* <a asp-page="./Employee" asp-page-handler="ExportExcel" class="btn btn-success w-10 ">
-            Download Excel
-        </a> *@
         <div class="mb-4">
             <a asp-page="./Employee"
-               asp-page-handler="ExportExcel"
-               class="btn btn-success px-4">
-                Download Excel
+               asp-page-handler="ExportCommonExcel"
+               class="btn btn-primary">
+                Download Common Excel
             </a>
         </div>
 
@@ -265,14 +241,17 @@
                     <th>Name</th>
                     <th>Designation</th>
                     <th>Department</th>
-                    <th>Email</th>
-                    <th>Mobile</th>
+                    <!--<th>Email</th>
+                    <th>Mobile</th>-->
+                    <th>HOD Name</th>
+                    <th>HOD Department</th>
                     <th>CPF</th>
-                    <th>Grade</th>
-                    <th>Date of Birth</th>
+                    <th>HOD Designation</th>
+                    <!-- <th>Grade</th>
+                    <th>Date of Birth</th>-->
                     <th>Date of Joining</th>
-                    <th>Location</th>
-                    <th>Sub Location</th>
+                    <!--<th>Location</th>
+                    <th>Sub Location</th>-->
                 </tr>
             </thead>
 
@@ -295,22 +274,27 @@
 
                             </td>
 
-                            <td>@(Model.EmployeeList.IndexOf(emp) + 1)</td>
+                            <td>@j</td>
                             <td>@emp.EmployeeType?.EmployeeTypeName</td>
                             <td>@emp.Name</td>
                             <td>@emp.Designation</td>
                             <td>@emp.Department</td>
-                            <td>@emp.Email</td>
-                            <td>@emp.Mobile</td>
+                            <td>@emp.HODName</td>
+                            <td>@emp.HODDepartment</td>
+                            <!--<td>@emp.Email</td>
+                            <td>@emp.Mobile</td>-->
                             <td>@emp.CPFNo</td>
-                            <td>@emp.Grade</td>
-                            <td>@emp.DateOfBirth</td>
-                            <td>@emp.JoiningDate</td>
-                            <td>@emp.Location?.LocationName</td>
-                            <td>@emp.SubLocation?.SubLocationName</td>
+                            <td>@emp.HODDesignation</td>
+                            <!--<td>@emp.Grade</td>
+                            <td>@emp.DateOfBirth?.ToString("dd-MM-yyyy")</td>-->
+                            <td>@emp.JoiningDate?.ToString("dd-MM-yyyy")</td>
+                            <!--<td>@emp.Location?.LocationName</td>
+                            <td>@emp.SubLocation?.SubLocationName</td>-->
                         </tr>
                         j++;
+
                         <!-- HIDDEN DETAILS ROW , this show after clicking on + button-->
+
                         <tr class="details-row"
                             id="details-@emp.Id"
                             style="display:none; background:#f8f9fa;">
@@ -318,26 +302,7 @@
                             <td colspan="13">
 
                                 <div class="p-3">
-                                    <!--
-                                    <div class="row">
-
-                                        <div class="col-md-4">
-                                            <b>Store :</b>
-                                            @emp.
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <b>Remarks :</b>
-
-                                        </div>
-
-                                        <div class="col-md-4">
-                                            <b>Acquisition :</b>
-
-                                        </div>
-
-                                    // </div>
-                                    -->
+                                
                                     <hr />
 
                                     <div class="row">
@@ -347,14 +312,6 @@
                                             <b>Action :</b>
 
                                             <br />
-
-                                            @* <a asp-page="/Admin/EditAsset"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-warning btn-sm">
-
-                                        Edit
-
-                                    </a> *@
                                             <a asp-page="/Admin/Employee"
                                                asp-route-id="@emp.Id"
                                                class="btn btn-warning btn-sm">
@@ -396,211 +353,399 @@
         </table>
     </div>
 
+    <!-- ================= GAIL EMPLOYEE MODAL ================= -->
 
-    <!-- 🔥 Employee Modal -->
-    <div class="modal fade" id="employeeModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
+
+    <div class="modal fade"
+         id="gailModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-xl">
+
             <div class="modal-content">
 
-                <!-- 🔹 HEADER -->
-                <div class="modal-header justify-content-center">
-                    <h4 class="modal-title text-success fw-bold">Add Employee</h4>
-                    <button type="button" class="btn-close position-absolute end-0 me-3"
-                            data-bs-dismiss="modal"></button>
-                </div>
+                <!--<form method="post"
+                      asp-page-handler="SaveGail">-->
 
-                <!-- 🔹 BODY -->
-                <div class="modal-body">
+                    <form method="post"
+                          asp-page="/Admin/Employee"
+                          asp-page-handler="SaveGail">
+                    <!--<div asp-validation-summary="All" class="text-danger"></div>-->
+                    <div class="modal-header bg-success text-white">
 
-                    <form method="post">
-                    
-                        <input type="hidden"
-                               asp-for="Employee.EmployeeTypeId"
-                               id="hiddenEmployeeTypeId" />
-                        
-                        <input type="hidden" asp-for="Employee.Id" /> 
+                        <h4 class="modal-title">
+
+                            Add GAIL Employee
+
+                        </h4>
+
+                        <button type="button"
+                                class="btn-close btn-close-white"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input asp-for="GailEmployee.Id"
+                               type="hidden" />
+
+                        <input asp-for="GailEmployee.EmployeeTypeId"
+                               id="gailTypeId"
+                               type="hidden" />
 
                         <div class="row g-3">
 
-                            <!-- Name -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.Name"
-                                       class="form-control"
-                                       placeholder="Enter Name"
-                                       onkeypress="return onlyLetters(event)" />
 
-                                <span asp-validation-for="Employee.Name" class="text-danger"></span>
-                            </div>
+                                <label>Name <span class="text-danger">*</span></label>
 
-                            <!-- Designation -->
-                            <div class="col-md-6">
-                                <label class="form-label fw-semibold">Designation <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.Designation"
-                                       class="form-control"
-                                       placeholder="Enter Designation"
-                                       onkeypress="return onlyLetters(event)" />
+                                <input asp-for="GailEmployee.Name"
+                                       class="form-control" />
 
-                                <span asp-validation-for="Employee.Designation" class="text-danger"></span>
+                                <span asp-validation-for="GailEmployee.Name"
+                                      class="text-danger"></span>
 
                             </div>
 
-                            <!-- Department -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Department <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.Department"
-                                       class="form-control"
-                                       placeholder="Enter Department"
-                                       onkeypress="return onlyLetters(event)" />
 
-                                <span asp-validation-for="Employee.Department" class="text-danger"></span>
+                                <label>Designation</label>
+
+                                <input asp-for="GailEmployee.Designation"
+                                       class="form-control" />
+
+                                <span asp-validation-for="GailEmployee.Designation"
+                                      class="text-danger"></span>
 
                             </div>
 
-                            <!-- Email -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
-                                
-                                       <input asp-for="Employee.Email" placeholder="Email"
-                                       type="email"
-                                       class="form-control"
-                                       pattern="^[a-zA-Z0-9._%+-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-                                       title="Enter valid email (example: abc@gmail.com)" />
-                                <span asp-validation-for="Employee.Email" class="text-danger"></span>
+
+                                <label>Department</label>
+
+                                <input asp-for="GailEmployee.Department"
+                                       class="form-control" />
+
+                                <span asp-validation-for="GailEmployee.Department"
+                                      class="text-danger"></span>
+
                             </div>
 
-                            <!-- Mobile -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Mobile <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.Mobile"
-                                       class="form-control"
-                                       placeholder="Enter Mobile Number"
-                                       onkeypress="return onlyNumbers(event)"
+
+                                <label>Email</label>
+
+                                <input asp-for="GailEmployee.Email"
+                                       class="form-control" />
+
+                                <span asp-validation-for="GailEmployee.Email"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label>Mobile</label>
+
+                                <input asp-for="GailEmployee.Mobile"
                                        maxlength="12"
-                                       minlength="10" />
+                                       class="form-control" />
+                                <span asp-validation-for="GailEmployee.Mobile"
+                                      class="text-danger"></span>
 
-                                <span asp-validation-for="Employee.Mobile" class="text-danger"></span>
                             </div>
 
-                            <!-- DOB -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Date of Birth </label>
-                                <input asp-for="Employee.DateOfBirth" type="date" class="form-control" />
+
+                                <label>CPF No</label>
+
+                                <input asp-for="GailEmployee.CPFNo"
+                                       maxlength="8"
+                                       class="form-control" />
+                                <span asp-validation-for="GailEmployee.CPFNo"
+                                      class="text-danger"></span>
+
                             </div>
 
-                            <!-- CPF -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">CPF No <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.CPFNo"
-                                       class="form-control"
-                                       placeholder="Enter CPF Number"
-                                       onkeypress="return onlyNumbersCPF(event)"
-                                       maxlength="8" />
 
-                                <span asp-validation-for="Employee.CPFNo" class="text-danger"></span>
+                                <label>Grade</label>
+
+                                <input asp-for="GailEmployee.Grade"
+                                       class="form-control" />
+                                <span asp-validation-for="GailEmployee.Grade"
+                                      class="text-danger"></span>
+
                             </div>
 
-                            <!-- Grade -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Grade <span class="text-danger">*</span></label>
-                                <input asp-for="Employee.Grade" class="form-control" placeholder="Enter Grade" />
-                                <span asp-validation-for="Employee.Grade" class="text-danger"></span>
+
+                                <label>Date Of Birth</label>
+
+                                <input asp-for="GailEmployee.DateOfBirth"
+                                       type="date"
+                                       class="form-control" />
+
                             </div>
 
-                            <!-- Joining -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Joining Date</label>
-                                <input asp-for="Employee.JoiningDate" type="date" class="form-control" />
+
+                                <label>Joining Date</label>
+
+                                <input asp-for="GailEmployee.JoiningDate"
+                                       type="date"
+                                       class="form-control" />
+
                             </div>
 
-                            <!-- Location -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">
-                                    Location <span class="text-danger">*</span>
-                                </label>
 
-                                <select id="locationDropdown" 
-                                        asp-for="Employee.LocationId"
+                                <label>Location</label>
+
+                                <select asp-for="GailEmployee.LocationId"
                                         asp-items="Model.Locations"
+                                        id="locationDropdown"
                                         class="form-control">
+
                                     <option value="">Select Location</option>
+
                                 </select>
 
-                                <span asp-validation-for="Employee.LocationId" class="text-danger"></span>
                             </div>
 
-                            <!-- SubLocation -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">
-                                    Sub Location <span class="text-danger">*</span>
-                                </label>
 
-                                <select id="subLocationDropdown" 
-                                        asp-for="Employee.SubLocationId"
+                                <label>Sub Location</label>
+
+                                <select asp-for="GailEmployee.SubLocationId"
                                         asp-items="Model.SubLocations"
+                                        id="subLocationDropdown"
                                         class="form-control">
+
                                     <option value="">Select Sub Location</option>
+
                                 </select>
 
-                                <span asp-validation-for="Employee.SubLocationId" class="text-danger"></span>
                             </div>
 
                         </div>
 
-                        <!-- 🔹 BUTTON 
-                        <div class="text-center mt-4">
-                            <button type="submit" class="btn btn-success px-4">Save</button>
-                        </div>-->
-                        @if (Model.Employee.Id > 0)
+                    </div>
+
+                    <div class="modal-footer">
+
+                        @if (Model.GailEmployee.Id == 0)
                         {
-                            <button type="submit" class="btn btn-warning px-4">
-                                Update Employee
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Save Employee
+                            </button>
+                         
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Update Employee
+                            </button>
+                        }
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+ 
+
+    <!-- ================= COMMON EMPLOYEE MODAL ================= -->
+
+   
+
+    <div class="modal fade"
+         id="commonModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+               <!-- <form method="post"
+                      asp-page-handler="SaveCommon">-->
+                    <form method="post"
+                          asp-page="/Admin/Employee"
+                          asp-page-handler="SaveCommon">
+                    <div class="modal-header bg-primary text-white">
+
+                        <h4 class="modal-title">
+
+                            Add Common Employee
+
+                        </h4>
+
+                        <button type="button"
+                                class="btn-close btn-close-white"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input asp-for="CommonEmployee.Id"
+                               type="hidden" />
+
+                        <input asp-for="CommonEmployee.EmployeeTypeId"
+                               id="commonTypeId"
+                               type="hidden" />
+
+                        <div class="row g-3">
+
+                            <!-- Name -->
+
+                            <div class="col-md-6">
+
+                                <label>Name <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.Name"
+                                       class="form-control" />
+
+                                <span asp-validation-for="CommonEmployee.Name"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Designation -->
+
+                            <div class="col-md-6">
+
+                                <label>Designation <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.Designation"
+                                       class="form-control" />
+
+                                <span asp-validation-for="CommonEmployee.Designation"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- Department -->
+
+                            <div class="col-md-6">
+
+                                <label>Department <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.Department"
+                                       class="form-control" />
+
+                                <span asp-validation-for="CommonEmployee.Department"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- HOD CPF -->
+
+                            <div class="col-md-6">
+
+                                <label>HOD CPF No <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.HODCPFNo"
+                                       class="form-control"
+                                       maxlength="8" />
+
+                                <span asp-validation-for="CommonEmployee.HODCPFNo"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- HOD Name -->
+
+                            <div class="col-md-6">
+
+                                <label>HOD Name <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.HODName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="CommonEmployee.HODName"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <!-- HOD Designation -->
+
+                            <div class="col-md-6">
+
+                                <label>HOD Designation</label>
+
+                                <input asp-for="CommonEmployee.HODDesignation"
+                                       class="form-control" />
+
+                            </div>
+
+                            <!-- HOD Department -->
+
+                            <div class="col-md-6">
+
+                                <label>HOD Department</label>
+
+                                <input asp-for="CommonEmployee.HODDepartment"
+                                       class="form-control" />
+
+                            </div>
+
+                            <!-- Joining Date -->
+
+                            <div class="col-md-6">
+
+                                <label>Joining Date <span class="text-danger">*</span></label>
+
+                                <input asp-for="CommonEmployee.JoiningDate"
+                                       type="date"
+                                       class="form-control" />
+
+                                <span asp-validation-for="CommonEmployee.JoiningDate"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        @if (Model.CommonEmployee.Id == 0)
+                        {
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Save Employee
                             </button>
                         }
                         else
                         {
-                            <button type="submit" class="btn btn-success px-4">
-                                Save Employee
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Update Employee
                             </button>
                         }
 
-                    </form>
+                    </div>
 
-                </div>
+                </form>
 
             </div>
+
         </div>
+
     </div>
+   
+    
 </div>
 
 @section Scripts {
 
-    <script>
-
-        $(document).ready(function () {
-
-            $('#assetTable').DataTable();
-
-        });
-
-        $(document).on('click', '.toggle-btn', function () {
-
-            var id = $(this).data('id');
-
-            $('#details-' + id).toggle();
-
-            if ($(this).text().trim() == '+')
-            {
-                $(this).text('-');
-            }
-            else
-            {
-                $(this).text('+');
-            }
-
-        });
-
-    </script>
 
     <script>
         $(document).ready(function () {
@@ -627,30 +772,7 @@
         });
     </script>
 
-    @* Need to Select Employee type *@
-
-    <script>
-
-        function openEmployeeModal() 
-        {
-
-            var empType = document.getElementById("employmentType").value;
-            var errorDiv = document.getElementById("empError");
-
-            if (empType === "") {
-                errorDiv.innerText = "⚠ Please select Employment Type first!";
-                return;
-            }
-
-            // set selected value into hidden field
-            document.getElementById("hiddenEmployeeTypeId").value = empType;
-
-            errorDiv.innerText = "";
-
-            $('#employeeModal').modal('show');
-        }
-
-    </script>
+   
     @* for Validation *@
     <script>
         function onlyLetters(e) {
@@ -676,25 +798,23 @@
             if (e.target.value.length >= 8) return false;
         }
     </script>
-    @* To refresh *@
+  
+
     <script>
-        $('#employeeModal').on('hidden.bs.modal', function () {
 
-            // 🔹 Reset form fields
-            $(this).find('form')[0].reset();
+        $(document).on("click", ".toggle-btn", function () {
 
-            // 🔹 Clear validation messages
-            $(this).find('.text-danger').html('');
+        var id = $(this).data("id");
 
-            // 🔹 Remove validation classes (red border etc.)
-            $(this).find('.input-validation-error').removeClass('input-validation-error');
+        $("#details-" + id).toggle();
 
-            // 🔹 Reset jQuery validation state
-            var form = $(this).find('form');
-            form.removeData('validator');
-            form.removeData('unobtrusiveValidation');
-            $.validator.unobtrusive.parse(form);
+        if ($(this).text().trim() == "+")
+        $(this).text("-");
+        else
+        $(this).text("+");
+
         });
+
     </script>
 
     <!--for search-->
@@ -705,11 +825,15 @@
 
             var value = $(this).val().toLowerCase();
 
-            $("#gailTable tbody tr").filter(function () {
+         $("#gailTable tbody tr").not(".details-row").each(function () {
 
-                $(this).toggle(
-                    $(this).text().toLowerCase().indexOf(value) > -1
-                );
+                var match = $(this).text().toLowerCase().indexOf(value) > -1;
+
+                $(this).toggle(match);
+
+                if (!match) {
+                    $(this).next(".details-row").hide();
+                }
 
             });
 
@@ -717,28 +841,28 @@
 
         $("#commonSearch").on("keyup", function () {
 
-            var value = $(this).val().toLowerCase();
+        var value = $(this).val().toLowerCase();
 
-            $("#commonTable tbody tr").filter(function () {
+        $("#commonTable tbody tr").not(".details-row").each(function () {
 
-                $(this).toggle(
-                    $(this).text().toLowerCase().indexOf(value) > -1
-                );
+        var match = $(this).text().toLowerCase().indexOf(value) > -1;
 
-            });
+        $(this).toggle(match);
+
+        if (!match) {
+        $(this).next(".details-row").hide();
+        }
 
         });
 
+        });
+
+     
+
     </script>
+
    
-    @if (Model.Employee != null && Model.Employee.Id > 0)
-    {
-        <script>
-            $(document).ready(function () {
-                $('#employeeModal').modal('show');
-            });
-        </script>
-    }
+  
     <script>
         $(document).ready(function () {
 
@@ -755,5 +879,87 @@
             alert('@TempData["Success"]');
         </script>
     }-->
+
+    <!-- add -->
+
+    <script>
+
+                $("#btnAddEmployee").click(function () {
+
+                var typeId = $("#employeeType").val();
+
+                var typeName = $("#employeeType option:selected")
+                .text()
+                .trim()
+                .toUpperCase();
+
+                if (typeId == "") {
+
+                alert("Please select Employment Type.");
+
+                return;
+                }
+
+                // GAIL EMPLOYEE
+
+                if (typeName == "GAIL EMPLOYEE") {
+
+                $("#gailTypeId").val(typeId);
+
+                var modal = new bootstrap.Modal(
+                document.getElementById("gailModal")
+                );
+
+                modal.show();
+                }
+
+                // COMMON EMPLOYEE
+
+                else {
+
+                $("#commonTypeId").val(typeId);
+
+                var modal = new bootstrap.Modal(
+                document.getElementById("commonModal")
+                );
+
+                modal.show();
+                }
+
+                });
+
+    </script>
+
+    @if (Model.IsEdit)
+    {
+        <script>
+
+            $(document).ready(function () 
+            {
+
+                @if (Model.EditEmployeeType == "GAIL")
+                {
+                    <text>
+
+                        var modal = new bootstrap.Modal(document.getElementById("gailModal"));
+                        modal.show();
+
+                    </text>
+                }
+                else
+                {
+                    <text>
+
+                        var modal = new bootstrap.Modal(document.getElementById("commonModal"));
+                        modal.show();
+
+                    </text>
+                }
+
+            });
+
+        </script>
+    }
+
     <partial name="_ValidationScriptsPartial" />
 }

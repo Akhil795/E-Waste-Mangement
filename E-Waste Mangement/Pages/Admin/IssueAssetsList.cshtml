@@ -1,0 +1,896 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.IssueAssetsListModel
+
+@{
+    ViewData["Title"] = "Issue Assets List";
+}
+
+
+<div class="container-fluid page-container">
+
+    <!-- ========================================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================================= -->
+
+    <div class="page-header">
+
+        <h3>
+            Issue Assets List
+        </h3>
+
+
+        <div class="breadcrumb-area">
+
+            <a href="javascript:history.back()">
+                Previous
+            </a>
+
+            <span>/</span>
+
+            <a href="/">
+                Dashboard
+            </a>
+
+            <span>/</span>
+
+            <span>
+                Issue Assets List
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN CARD -->
+    <!-- ========================================= -->
+
+    <div class="card issue-card">
+
+        <div class="card-body">
+
+
+            <!-- ========================================= -->
+            <!-- BUTTONS -->
+            <!-- ========================================= -->
+
+            <div class="top-buttons">
+
+                <button type="button"
+                        class="btn btn-info btn-sm"
+                        onclick="exportExcel()">
+
+                    Excel
+
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-info btn-sm"
+                        onclick="printTable()">
+
+                    Print
+
+                </button>
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- SEARCH -->
+            <!-- ========================================= -->
+
+            <div class="search-area">
+
+                <label>
+                    Search:
+                </label>
+
+                <input type="text"
+                       id="searchBox"
+                       class="form-control"
+                       placeholder="Search" />
+
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- TABLE -->
+            <!-- ========================================= -->
+
+            <div class="table-responsive">
+
+                <table id="issueAssetsTable"
+                       class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>
+                                Issued<br />On
+                            </th>
+
+                            <th>
+                                Issued To
+                            </th>
+
+                            <th>
+                                CPF<br />No.
+                            </th>
+
+                            <th>
+                                HOD<br />CPF No.
+                            </th>
+
+                            <th>
+                                Name
+                            </th>
+
+                            <th>
+                                Designation
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Sub Location
+                            </th>
+
+                            <th>
+                                Requisition
+                            </th>
+
+                            <th>
+                                Receipt
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (Model.IssueAssets != null &&
+                             Model.IssueAssets.Count > 0)
+                        {
+
+                            int sno = 1;
+
+
+                            foreach (var item in Model.IssueAssets)
+                            {
+
+                                <tr>
+
+                                    <!-- ==================== -->
+                                    <!-- S.NO -->
+                                    <!-- ==================== -->
+
+                                    <td>
+                                        @sno
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- ISSUE DATE -->
+                                    <!-- ==================== -->
+
+                                    <td>
+                                        @item.IssueDate.ToString("dd/MMM/yyyy")
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- ISSUED TO -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.IssuedTo))
+                                        {
+                                            @item.IssuedTo
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- CPF -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.CPFNo))
+                                        {
+                                            @item.CPFNo
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- HOD CPF -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        <span>-</span>
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- NAME -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.Name))
+                                        {
+                                            @item.Name
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- DESIGNATION -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.Designation))
+                                        {
+                                            @item.Designation
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- DEPARTMENT -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.Department))
+                                        {
+                                            @item.Department
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- LOCATION -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.Location))
+                                        {
+                                            @item.Location
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- SUB LOCATION -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.SubLocation))
+                                        {
+                                            @item.SubLocation
+                                        }
+                                        else
+                                        {
+                                            <span>-</span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- REQUISITION -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.RequisitionFile))
+                                        {
+
+                                            <a href="@item.RequisitionFile"
+                                               target="_blank"
+                                               class="btn btn-primary btn-sm">
+
+                                                View
+
+                                            </a>
+
+                                        }
+                                        else
+                                        {
+
+                                            <span class="text-muted">
+                                                -
+                                            </span>
+
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- RECEIPT -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-info btn-sm"
+                                                onclick="uploadReceipt(@item.IssueMasterId)">
+
+                                            Upload
+
+                                        </button>
+
+                                    </td>
+
+
+                                    <!-- ==================== -->
+                                    <!-- ACTION -->
+                                    <!-- ==================== -->
+
+                                    <td>
+
+                                        <div class="action-buttons">
+
+
+                                            <button type="button"
+                                                    class="btn btn-success btn-sm"
+                                                    onclick="viewDetail(@item.IssueMasterId)">
+
+                                                View Detail
+
+                                            </button>
+
+
+                                            <button type="button"
+                                                    class="btn btn-warning btn-sm"
+                                                    onclick="printReceipt(@item.IssueMasterId)">
+
+                                                Print Receipt
+
+                                            </button>
+
+
+                                            <button type="button"
+                                                    class="btn btn-info btn-sm"
+                                                    onclick="detailReceipt(@item.IssueMasterId)">
+
+                                                Detail Receipt
+
+                                            </button>
+
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+                                sno++;
+
+                            }
+
+                        }
+                        else
+                        {
+
+                            <tr>
+
+                                <td colspan="13"
+                                    class="text-center">
+
+                                    No issued assets found.
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================= -->
+<!-- CSS -->
+<!-- ========================================= -->
+
+<style>
+
+    body {
+        background-color: #f5f6f8;
+    }
+
+
+    .page-container {
+        padding: 10px 5px;
+    }
+
+
+    /* PAGE HEADER */
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+
+        .page-header h3 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 400;
+            color: #333;
+        }
+
+
+    /* BREADCRUMB */
+
+    .breadcrumb-area {
+        font-size: 14px;
+    }
+
+
+        .breadcrumb-area a {
+            color: #dc3545;
+            text-decoration: none;
+        }
+
+
+        .breadcrumb-area span {
+            margin: 0 5px;
+            color: #777;
+        }
+
+
+    /* CARD */
+
+    .issue-card {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: white;
+    }
+
+
+    /* BUTTON AREA */
+
+    .top-buttons {
+        margin-bottom: 20px;
+    }
+
+
+        .top-buttons .btn {
+            margin-right: 5px;
+            border-radius: 6px;
+            padding: 6px 12px;
+        }
+
+
+    /* SEARCH */
+
+    .search-area {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+
+        .search-area label {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+
+        .search-area input {
+            width: 175px;
+            height: 32px;
+            font-size: 13px;
+        }
+
+
+    /* TABLE */
+
+    #issueAssetsTable {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+
+        #issueAssetsTable thead th {
+            background-color: #fafafa;
+            color: #111;
+            font-weight: 600;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+            padding: 12px 8px;
+            border: 1px solid #d8dfe5;
+        }
+
+
+        #issueAssetsTable tbody td {
+            text-align: center;
+            vertical-align: middle;
+            padding: 10px 8px;
+            border: 1px solid #d8dfe5;
+            color: #0b3d91;
+        }
+
+
+        #issueAssetsTable tbody tr:hover {
+            background-color: #f8fbfd;
+        }
+
+
+    /* ACTION BUTTONS */
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+
+        .action-buttons .btn {
+            min-width: 105px;
+            font-size: 12px;
+            border-radius: 4px;
+        }
+
+
+    /* MOBILE */
+
+    @@media(max - width: 768px)
+
+    {
+
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+
+        .search-area {
+            justify-content: flex-start;
+        }
+    }
+
+</style>
+
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
+
+@section Scripts {
+
+    <script>
+
+        // ==========================================
+        // SEARCH
+        // ==========================================
+
+        document
+            .getElementById("searchBox")
+            .addEventListener("keyup", function() {
+
+                var searchText =
+                    this.value.toLowerCase();
+
+
+                var rows =
+                    document.querySelectorAll(
+                        "#issueAssetsTable tbody tr"
+                    );
+
+
+                rows.forEach(function(row) {
+
+                    var rowText =
+                        row.innerText.toLowerCase();
+
+
+                    if (rowText.includes(searchText)) {
+
+                        row.style.display = "";
+
+                    }
+                    else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+            });
+
+
+        // ==========================================
+        // PRINT
+        // ==========================================
+
+        function printTable() {
+
+            var table =
+                document
+                    .getElementById("issueAssetsTable")
+                    .outerHTML;
+
+
+            var printWindow =
+                window.open(
+                    "",
+                    "",
+                    "width=1600,height=900"
+                );
+
+
+            printWindow.document.write(`
+
+                        <html>
+
+                        <head>
+
+                            <title>
+                                Issue Assets List
+                            </title>
+
+
+                            <style>
+
+                                body {
+                                    font-family: Arial;
+                                    padding: 20px;
+                                }
+
+
+                                h2 {
+                                    text-align: center;
+                                    margin-bottom: 20px;
+                                }
+
+
+                                table {
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                }
+
+
+                                th,
+                                td {
+                                    border: 1px solid #999;
+                                    padding: 7px;
+                                    font-size: 10px;
+                                    text-align: center;
+                                }
+
+
+                                th {
+                                    background-color: #f2f2f2;
+                                }
+
+
+                                button,
+                                a {
+                                    display: none;
+                                }
+
+                            </style>
+
+                        </head>
+
+
+                        <body>
+
+                            <h2>
+                                Issue Assets List
+                            </h2>
+
+                            ${table}
+
+                        </body>
+
+                        </html>
+
+                    `);
+
+
+            printWindow.document.close();
+
+            printWindow.focus();
+
+            printWindow.print();
+
+        }
+
+
+        // ==========================================
+        // EXCEL
+        // ==========================================
+
+        function exportExcel() {
+
+            var table =
+                document
+                    .getElementById("issueAssetsTable");
+
+
+            var html =
+                table.outerHTML;
+
+
+            var blob =
+                new Blob(
+                    [
+                        '\ufeff' + html
+                    ],
+                    {
+                        type:
+                            'application/vnd.ms-excel'
+                    }
+                );
+
+
+            var url =
+                URL.createObjectURL(blob);
+
+
+            var link =
+                document.createElement("a");
+
+
+            link.href = url;
+
+
+            link.download =
+                "Issue_Assets_List.xls";
+
+
+            document
+                .body
+                .appendChild(link);
+
+
+            link.click();
+
+
+            document
+                .body
+                .removeChild(link);
+
+
+            URL.revokeObjectURL(url);
+
+        }
+
+
+        // ==========================================
+        // VIEW DETAIL
+        // ==========================================
+
+        function viewDetail(id) {
+
+            alert(
+                "View Detail page will be connected in the next step.\nIssue ID: "
+                + id
+            );
+
+        }
+
+
+        // ==========================================
+        // PRINT RECEIPT
+        // ==========================================
+
+        function printReceipt(id) {
+
+            alert(
+                "Print Receipt will be connected in the next step.\nIssue ID: "
+                + id
+            );
+
+        }
+
+
+        // ==========================================
+        // DETAIL RECEIPT
+        // ==========================================
+
+        function detailReceipt(id) {
+
+            alert(
+                "Detail Receipt will be connected in the next step.\nIssue ID: "
+                + id
+            );
+
+        }
+
+
+        // ==========================================
+        // UPLOAD RECEIPT
+        // ==========================================
+
+        function uploadReceipt(id) {
+
+            alert(
+                "Receipt upload will be connected in the next step.\nIssue ID: "
+                + id
+            );
+
+        }
+
+    </script>
+
+}
+

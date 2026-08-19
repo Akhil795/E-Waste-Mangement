@@ -1,0 +1,190 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.RoleModel
+
+<div class="card p-4">
+
+    <h2 class="text-center text-info mb-4">
+        Role
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form method="post">
+        <input type="hidden" asp-for="Role.Id" />
+        <div class="row">
+
+            <div class="col-md-5">
+
+                <label><b>Department</b></label>
+
+                <select asp-for="SelectedDepartments"
+                        asp-items="Model.Departments"
+                        multiple
+                        class="form-control"
+                        style="height:170px;">
+                </select>
+
+            </div>
+
+            <div class="col-md-5">
+
+                <label><b>Location</b></label>
+
+                <select asp-for="SelectedLocations"
+                        asp-items="Model.Locations"
+                        multiple
+                        class="form-control"
+                        style="height:170px;">
+                </select>
+
+            </div>
+
+        </div>
+
+        <br />
+
+        <div class="row">
+
+            <div class="col-md-5">
+
+                <label><b>Role</b></label>
+
+                <input asp-for="Role.RoleName"
+                       class="form-control"
+                       placeholder="Enter Role" />
+
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button class="btn btn-success">
+
+                    Add Role
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<br />
+
+<div class="card p-4">
+
+    <h3 class="text-center text-success">
+        Role List
+    </h3>
+
+    <br />
+
+    @* <table class="table table-bordered table-striped"> *@
+        <table id="roleTable"
+               class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>#</th>
+
+                <th>Role</th>
+
+                <th>Department Ids</th>
+
+                <th>Location Ids</th>
+
+                <th>Created On</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int i = 1;
+            }
+
+            @foreach (var item in Model.RoleList)
+            {
+                <tr>
+
+                    <td>@i</td>
+
+                    <td>@item.RoleName</td>
+
+                    <td>@item.DepartmentNames</td>
+
+                    <td>@item.LocationNames</td>
+
+                    <td>@item.CreatedOn.ToString("dd-MMM-yyyy")</td>
+
+                    <td>
+
+                        <a asp-page="./Role"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-page="./Role"
+                           asp-page-handler="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this role?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                i++;
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(function () {
+
+            if ($.fn.DataTable.isDataTable('#roleTable')) {
+                $('#roleTable').DataTable().destroy();
+            }
+
+            $('#roleTable').DataTable({
+                searching: true,
+                paging: true,
+                ordering: true,
+                info: true,
+                pageLength: 10
+            });
+
+            setTimeout(function () {
+                $(".alert").fadeOut();
+            }, 3000);
+
+        });
+
+    </script>
+
+}

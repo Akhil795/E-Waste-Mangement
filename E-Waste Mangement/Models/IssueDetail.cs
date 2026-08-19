@@ -25,6 +25,7 @@ namespace E_Waste_Management.Models
         public string? Remarks { get; set; }
 
         public string? Status { get; set; }
+        public string? Availability { get; set; }
 
         public IssueMaster? IssueMaster { get; set; }
 

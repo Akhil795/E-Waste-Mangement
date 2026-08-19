@@ -4,253 +4,534 @@
 <form method="post"
       enctype="multipart/form-data">
 
-    <div class="card p-4">
+    <div class="container-fluid mt-4">
 
-        <h2 class="text-center text-info mb-4">
-            Add Issue Assets
-        </h2>
+        <!-- ========================= -->
+        <!-- MAIN CARD -->
+        <!-- ========================= -->
 
-        <!-- SUCCESS MESSAGE -->
+        <div class="card shadow-sm border-0">
 
-        @if (TempData["Success"] != null)
-        {
-            <div id="successAlert"
-                 class="alert alert-success text-center">
-                @TempData["Success"]
-            </div>
-        }
+            <!-- Heading -->
+            <div class="card-header bg-white border-bottom">
 
-        <div class="row">
-
-            <div class="col-md-3">
-                <label>Issued To</label>
-
-                <select asp-for="IssueMaster.IssuedTo"
-                        class="form-control">
-
-                    <option value="">
-                        -- Select Option --
-                    </option>
-
-                    <option value="Employee">
-                        Employee
-                    </option>
-
-                    <option value="Department">
-                        Department
-                    </option>
-
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <label>Select Employee</label>
-
-                <select asp-for="IssueMaster.EmployeeId"
-                        asp-items="Model.Employees"
-                        class="form-control">
-
-                    <option value="">
-                        -- Select Employee --
-                    </option>
-
-                </select>
-            </div>
-
-        </div>
-
-        <hr />
-
-        <!-- ASSET ENTRY -->
-
-        <div class="row">
-
-            <div class="col-md-3">
-                <label>Asset Type</label>
-
-                <select id="assetType"
-                        class="form-control">
-
-                    <option value="">
-                        -- Select Asset Type --
-                    </option>
-
-                    @foreach (var item in Model.AssetTypes)
-                    {
-                        <option value="@item.Text">
-                            @item.Text
-                        </option>
-                    }
-
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <label>Make</label>
-
-               
-
-                    <select id="make" class="form-control">
-                        <option value="">-- Select Make --</option>
-                    </select>
-
-             
+                <h2 class="text-center text-info fw-bold mb-0">
+                    Add Issue Assets
+                </h2>
 
             </div>
 
-            <div class="col-md-3">
-                <label>Model</label>
 
-                    <select id="model" class="form-control">
-                        <option value="">-- Select Model --</option>
-                    </select>
+            <div class="card-body p-4">
 
+                <!-- ========================= -->
+                <!-- SUCCESS MESSAGE -->
+                <!-- ========================= -->
+                @if (TempData["Success"] != null)
+                {
+                    <div id="successAlert"
+                         class="alert alert-success text-center mb-4">
+
+                        @TempData["Success"]
+
+                    </div>
+                }
+
+
+                <!-- ========================= -->
+                <!-- ISSUE INFORMATION -->
+                <!-- ========================= -->
+
+                <div class="row g-3">
+
+                    <!-- Issued To -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Issued To<span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="IssueMaster.IssuedTo"
+                                class="form-control">
+                            <option value="">-- Select Option --</option>
+                            <option value="Employee">Employee</option>
+                            <option value="Department">Department</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Employee -->
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Select Employee<span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="IssueMaster.EmployeeId"
+                                asp-items="Model.Employees"
+                                id="employeeDropdown"
+                                class="form-control">
+
+                            <option value="">-- Select Employee --</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Employee Details -->
+
+                <div id="employeeDetails"
+                     class="mt-3"
+                     style="display:none;">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <thead>
+                                <tr>
+
+                                    <th>Name</th>
+                                    <th>Designation</th>
+                                    <th>Department</th>
+                                    <th>Location</th>
+                                    <th>CPF No.</th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td id="employeeName"></td>
+
+                                    <td id="employeeDesignation"></td>
+
+                                    <td id="employeeDepartment"></td>
+
+                                    <td id="employeeLocation"></td>
+
+                                    <td id="employeeCpf"></td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4" />
+
+
+                <!-- ========================= -->
+                <!-- ASSET DETAILS -->
+                <!-- ========================= -->
+
+                <h5 class="text-info fw-bold mb-3">
+                    Asset Details
+                </h5>
+
+
+                <div class="row g-3">
+
+                    <!-- Asset Type -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Asset Type
+                        </label>
+
+                        <select id="assetType"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Asset Type --
+                            </option>
+
+                            @foreach (var item in Model.AssetTypes)
+                            {
+                                <option value="@item.Text">
+                                    @item.Text
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Make -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Make
+                        </label>
+
+                        <select id="make"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Make --
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Model -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Model
+                        </label>
+
+                        <select id="model"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Model --
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Serial No -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Serial No
+                        </label>
+
+                        <select id="serialNo"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Serial Number --
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SAP Asset ID -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            SAP Asset ID
+                        </label>
+
+                        <input type="text"
+                               id="sapAssetId"
+                               class="form-control"
+                               placeholder="Enter SAP Asset ID" />
+
+                    </div>
+
+
+                    <!-- Standby / Replacement -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Standby/Replacement
+                        </label>
+
+                        @* <input type="text"
+                               id="Standby/Replacement"
+                               class="form-control"
+                               placeholder="Enter Standby/Replacement" /> *@
+                        <input type="text"
+                               id="standby"
+                               class="form-control"
+                               placeholder="Enter Standby/Replacement" />
+
+                    </div>
+
+
+                    <!-- Common -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Common
+                        </label>
+
+                        <input type="text"
+                               id="common"
+                               class="form-control"
+                               placeholder="Enter Common" />
+
+                    </div>
+
+
+                    <!-- Remarks -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Remarks
+                        </label>
+
+                        <textarea id="remarks"
+                                  class="form-control"
+                                  rows="1"
+                                  placeholder="Enter Remarks"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- ADD BUTTON -->
+                <!-- ========================= -->
+
+                <div class="text-center mt-4">
+
+                    @* <button type="button"
+                            class="btn btn-primary px-5"
+                            onclick="addRow()">
+
+                        <i class="bi bi-plus-circle"></i>
+                        ADD
+
+                    </button> *@
+
+                    <button type="button"
+                            class="btn btn-primary px-5"
+                            onclick="addRow()">
+                        <i class="bi bi-plus-circle"></i>
+                        ADD
+                    </button>
+
+                </div>
+
+
+                <hr class="my-4" />
+
+
+                <!-- ========================= -->
+                <!-- ASSET TABLE -->
+                <!-- ========================= -->
+
+                <h5 class="text-info fw-bold mb-3">
+                    Selected Assets
+                </h5>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Asset Type</th>
+
+                                <th>Make</th>
+
+                                <th>Model</th>
+
+                                <th>Serial No</th>
+
+                                <th>SAP Asset ID</th>
+
+                                <th>Standby</th>
+
+                                <th>Common</th>
+
+                                <th>Remarks</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        @* new row added here  *@
+                        <tbody id="assetTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- REQUISITION FILE -->
+                <!-- ========================= -->
+
+                <div class="row mt-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Upload Requisition
+                        </label>
+
+                        <input type="file"
+                               asp-for="RequisitionFile"
+                               class="form-control" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- ISSUE ASSET BUTTON -->
+                <!-- ========================= -->
+
+                <div class="text-center mt-4">
+
+                    <button type="submit"
+                            class="btn btn-success px-5">
+
+                        <i class="bi bi-check-circle"></i>
+                        Issue Asset
+
+                    </button>
+
+                </div>
 
             </div>
-
-            <div class="col-md-3">
-                <label>Serial No</label>
-
-                <input type="text"
-                       id="serialNo"
-                       class="form-control" />
-            </div>
-
-        </div>
-
-        <br />
-
-        <div class="row">
-
-            <div class="col-md-3">
-                <label>SAP Asset ID</label>
-
-                <input type="text"
-                       id="sapAssetId"
-                       class="form-control" />
-            </div>
-
-            <div class="col-md-3">
-                <label>Standby/Replacement</label>
-
-                <input type="text"
-                       id="standby"
-                       class="form-control" />
-            </div>
-
-            <div class="col-md-3">
-                <label>Common</label>
-
-                <input type="text"
-                       id="common"
-                       class="form-control" />
-            </div>
-
-            <div class="col-md-3">
-                <label>Remarks</label>
-
-                <textarea id="remarks"
-                          class="form-control">
-                </textarea>
-            </div>
-
-            <div class="col-md-3 d-flex align-items-end">
-
-                <button type="button"
-                        class="btn btn-primary"
-                        onclick="addRow()">
-
-                    ADD
-
-                </button>
-
-            </div>
-
-        </div>
-
-        <hr />
-
-        <!-- TABLE -->
-
-        <table class="table table-bordered">
-
-            <thead class="table-dark">
-
-                <tr>
-                    <th>#</th>
-                    <th>Asset Type</th>
-                    <th>Make</th>
-                    <th>Model</th>
-                    <th>Serial No</th>
-                    <th>SAP Asset ID</th>
-                    <th>Standby</th>
-                    <th>common</th>
-                   
-                    <th>Remarks</th>
-                    <th>Action</th>
-                </tr>
-
-            </thead>
-
-            <tbody id="assetTableBody">
-            </tbody>
-
-        </table>
-
-        <div class="row">
-
-            <div class="col-md-4">
-
-                <label>
-                    Upload Requisition
-                </label>
-
-                <input type="file"
-                       asp-for="RequisitionFile"
-                       class="form-control" />
-
-            </div>
-
-        </div>
-
-        <br />
-
-        <div class="text-center">
-
-            <button type="submit"
-                    class="btn btn-success px-5">
-
-                Issue Asset
-
-            </button>
 
         </div>
 
     </div>
 
 </form>
-@section Scripts 
+
+
+@section Scripts
 {
-        <script>
 
-            let count = 0;
+    <script>
 
-            function addRow()
-            {
-                let assetType = $("#assetType").val();
-                let make = $("#make").val();
-                let model = $("#model").val();
-                let serialNo = $("#serialNo").val();
-                let sapAssetId = $("#sapAssetId").val();
-                let standby = $("#Standby/Replacement");
-                let common = $("#Common");
-               
-                let remarks = $("#remarks").val();
+        let count = 0;
 
-                let row = `
+
+        // ==========================================
+        // ADD ASSET ROW
+        // ==========================================
+
+        function addRow() {
+
+            let assetType = $("#assetType").val();
+            let make = $("#make").val();
+            let model = $("#model").val();
+
+            let serialDropdown = $("#serialNo");
+            let selectedSerial = serialDropdown.find("option:selected");
+
+            let serialNo = selectedSerial.val();
+
+            // IMPORTANT: Get AssetId from selected serial option
+            let assetId = selectedSerial.attr("data-asset-id");
+
+            let sapAssetIdFromAsset =
+                selectedSerial.attr("data-sap-id") || "";
+
+            let sapAssetId = $("#sapAssetId").val();
+
+            let standby = $("#standby").val();
+            let common = $("#common").val();
+            let remarks = $("#remarks").val();
+
+
+            // ==========================
+            // VALIDATION
+            // ==========================
+
+            if (!assetType) {
+                alert("Please select Asset Type.");
+                return;
+            }
+
+            if (!make) {
+                alert("Please select Make.");
+                return;
+            }
+
+            if (!model) {
+                alert("Please select Model.");
+                return;
+            }
+
+            if (!serialNo) {
+                alert("Please select Serial Number.");
+                return;
+            }
+
+            if (!assetId) {
+                alert(
+                    "Asset ID not found for Serial Number: " + serialNo
+                );
+                return;
+            }
+
+
+            // ==========================
+            // PREVENT DUPLICATE ASSET
+            // ==========================
+
+            let alreadyAdded = false;
+
+            $("#assetTableBody input[name$='.AssetId']").each(function() {
+
+                if ($(this).val() == assetId) {
+                    alreadyAdded = true;
+                }
+
+            });
+
+            if (alreadyAdded) {
+
+                alert(
+                    "This asset has already been added."
+                );
+
+                return;
+            }
+
+
+            // ==========================
+            // SAP ASSET ID
+            // ==========================
+
+            if (!sapAssetId) {
+                sapAssetId = sapAssetIdFromAsset;
+            }
+
+
+            // ==========================
+            // CREATE ROW
+            // ==========================
+
+            let row = `
                 <tr>
 
-                    <td>${count + 1}</td>
+                    <td>
+                        ${count + 1}
+
+                        <input type="hidden"
+                               name="IssueDetails[${count}].AssetId"
+                               value="${assetId}" />
+                    </td>
 
                     <td>
                         ${assetType}
@@ -291,23 +572,18 @@
                                name="IssueDetails[${count}].SapAssetId"
                                value="${sapAssetId}" />
                     </td>
+
                     <td>
                         ${standby}
-
-                        <input type="hidden"
-                               name="IssueDetails[${count}].standby"
-                               value="${standby}" />
                     </td>
 
                     <td>
                         ${common}
 
                         <input type="hidden"
-                               name="IssueDetails[${count}].common"
-                               value="${common}" />
+                               name="IssueDetails[${count}].Availability"
+                               value="Allotted" />
                     </td>
-
-                   
 
                     <td>
                         ${remarks}
@@ -320,98 +596,420 @@
                     <td>
 
                         <button type="button"
-                                class="btn btn-danger"
+                                class="btn btn-danger btn-sm"
                                 onclick="removeRow(this)">
-
                             Delete
-
                         </button>
 
                     </td>
 
                 </tr>
-                `;
+            `;
 
-                $("#assetTableBody").append(row);
 
-                count++;
+            $("#assetTableBody").append(row);
+
+            count++;
+
+
+            // ==========================
+            // RESET
+            // ==========================
+
+            $("#serialNo").val("");
+            $("#sapAssetId").val("");
+            $("#standby").val("");
+            $("#common").val("");
+            $("#remarks").val("");
+        }
+
+
+        // ==========================================
+        // REMOVE ROW
+        // ==========================================
+
+        function removeRow(btn) {
+
+            $(btn).closest("tr").remove();
+
+        }
+
+
+        // ==========================================
+        // SUCCESS MESSAGE
+        // ==========================================
+
+        setTimeout(function() {
+
+            let alertBox =
+                document.getElementById("successAlert");
+
+            if (alertBox) {
+
+                alertBox.style.display = "none";
+
             }
 
-            function removeRow(btn)
-            {
-                $(btn).closest("tr").remove();
-            }
-
-            // AUTO HIDE SUCCESS MESSAGE
-
-            setTimeout(function () {
-
-                let alertBox =
-                    document.getElementById("successAlert");
-
-                if (alertBox)
-                {
-                    alertBox.style.display = "none";
-                }
-
-            }, 3000);
-    
+        }, 3000);
 
 
-               $("#assetType").change(function () 
-            {
+        // ==========================================
+        // ASSET TYPE → MAKE
+        // ==========================================
 
-                var assetType = $(this).val();
+        $("#assetType").change(function() {
 
-                $("#make").empty();
-                $("#model").empty();
+            var assetType = $(this).val();
 
-                $.get(
-                    "/Admin/IssueAsset?handler=Makes&assetType=" + assetType,
-                    function (data)
-                    {
+
+            $("#make").empty();
+
+            $("#model").empty();
+
+
+            $.get(
+                "/Admin/IssueAsset?handler=Makes&assetType="
+                + assetType,
+
+                function(data) {
+
+                    $("#make").append(
+                        '<option value="">-- Select Make --</option>'
+                    );
+
+
+                    $.each(data, function(i, item) {
+
                         $("#make").append(
-                            '<option value="">-- Select Make --</option>'
+                            '<option value="' +
+                            item +
+                            '">' +
+                            item +
+                            '</option>'
                         );
 
-                        $.each(data, function (i, item)
-                        {
-                            $("#make").append(
-                                '<option value="' + item + '">' + item + '</option>'
-                            );
-                        });
                     });
-            });
 
-            //change make and model
+                });
 
-            $("#make").change(function ()
-            {
-                var assetType = $("#assetType").val();
-                var make = $("#make").val();
+        });
 
-                $("#model").empty();
 
-                $.get(
-                    "/Admin/IssueAsset?handler=Models&assetType="
-                    + assetType +
-                    "&make=" +
-                    make,
+        // ==========================================
+        // MAKE → MODEL
+        // ==========================================
 
-                    function (data)
-                    {
+        $("#make").change(function() {
+
+            var assetType = $("#assetType").val();
+
+            var make = $("#make").val();
+
+
+            $("#model").empty();
+
+
+            $.get(
+                "/Admin/IssueAsset?handler=Models&assetType="
+                + assetType
+                + "&make="
+                + make,
+
+                function(data) {
+
+                    $("#model").append(
+                        '<option value="">-- Select Model --</option>'
+                    );
+
+
+                    $.each(data, function(i, item) {
+
                         $("#model").append(
-                            '<option value="">-- Select Model --</option>'
+                            '<option value="' +
+                            item +
+                            '">' +
+                            item +
+                            '</option>'
                         );
 
-                        $.each(data, function (i, item)
-                        {
-                            $("#model").append(
-                                '<option value="' + item + '">' + item + '</option>'
-                            );
-                        });
                     });
-            });
 
-        </script>
+                });
+
+        });
+
+    </script>
+
+    @* Employee Dropdown  *@
+
+    <script>
+
+        $("#employeeDropdown").change(function() {
+
+            var employeeId = $(this).val();
+
+            if (!employeeId) {
+
+                $("#employeeDetails").hide();
+
+                $("#employeeName").text("");
+                $("#employeeDesignation").text("");
+                $("#employeeDepartment").text("");
+                $("#employeeLocation").text("");
+                $("#employeeCpf").text("");
+
+                return;
+            }
+
+            $.get("/Admin/IssueAsset?handler=EmployeeDetails",
+                { id: employeeId },
+
+                function(data) {
+
+                    if (data) {
+
+                        $("#employeeName").text(data.name || "");
+                        $("#employeeDesignation").text(data.designation || "");
+                        $("#employeeDepartment").text(data.department || "");
+                        $("#employeeLocation").text(data.location || "");
+                        $("#employeeCpf").text(data.cpfNo || "");
+
+                        $("#employeeDetails").show();
+
+                    }
+
+                });
+
+        });
+
+        // ==========================================
+        // MODEL → SERIAL NUMBER
+        // ==========================================
+
+        // $("#model").change(function() {
+
+        //     var assetType = $("#assetType").val();
+        //     var make = $("#make").val();
+        //     var model = $("#model").val();
+
+        //     $("#serialNo").empty();
+
+        //     $("#serialNo").append(
+        //         '<option value="">-- Select Serial Number --</option>'
+        //     );
+
+        //     if (!assetType || !make || !model) {
+        //         return;
+        //     }
+
+        //     $.get(
+        //         "/Admin/IssueAsset?handler=SerialNo",
+        //         {
+        //             assetType: assetType,
+        //             make: make,
+        //             model: model
+        //         },
+
+        //         function(data) {
+
+        //             if (data && data.length > 0) {
+
+        //                 $.each(data, function(i, item) {
+
+        //                     $("#serialNo").append(
+        //                         '<option value="' +
+        //                         item.serialNo +
+        //                         '" data-asset-id="' +
+        //                         item.assetId +
+        //                         '" data-sap-id="' +
+        //                         (item.sapAssetId || '') +
+        //                         '">' +
+        //                         item.serialNo +
+        //                         '</option>'
+        //                     );
+
+        //                 });
+
+        //             }
+        //             else {
+
+        //                 $("#serialNo").append(
+        //                     '<option value="">No Available Serial Number</option>'
+        //                 );
+
+        //             }
+
+        //         }
+        //     );
+
+        // });
+
+
+        // ==========================================
+        // MODEL → SERIAL NUMBER
+        // ==========================================
+
+        $("#model").change(function() {
+
+            var assetType = $("#assetType").val();
+            var make = $("#make").val();
+            var model = $("#model").val();
+
+            console.log("Asset Type:", assetType);
+            console.log("Make:", make);
+            console.log("Model:", model);
+
+            $("#serialNo").empty();
+
+            $("#serialNo").append(
+                '<option value="">-- Select Serial Number --</option>'
+            );
+
+            if (!assetType || !make || !model) {
+                return;
+            }
+
+            $.get(
+                "/Admin/IssueAsset?handler=SerialNo",
+                {
+                    assetType: assetType,
+                    make: make,
+                    model: model
+                }
+            )
+                .done(function(data) {
+
+                    console.log("Serial Number Response:", data);
+
+                    if (data && data.length > 0) {
+
+                        $.each(data, function(i, item) {
+
+                            console.log(
+                                "Asset:",
+                                item.assetId,
+                                "Serial:",
+                                item.serialNo
+                            );
+
+                            $("#serialNo").append(
+                                $("<option>", {
+                                    value: item.serialNo,
+                                    text: item.serialNo
+                                })
+                                    .attr("data-asset-id", item.assetId)
+                                    .attr("data-sap-id", item.sapAssetId || "")
+                            );
+
+                        });
+
+                    }
+                    else {
+
+                        $("#serialNo").append(
+                            '<option value="">No Available Serial Number</option>'
+                        );
+
+                        console.log("NO AVAILABLE ASSET FOUND");
+
+                    }
+
+                })
+                .fail(function(xhr) {
+
+                    console.log(
+                        "Serial Number API Error:",
+                        xhr.responseText
+                    );
+
+                    alert("Error while loading serial numbers.");
+
+                });
+
+        });
+
+
+    </script>
+
+
+    <style>
+
+        /* ============================= */
+        /* MAIN CARD */
+        /* ============================= */
+
+        .card {
+            border-radius: 6px;
+        }
+
+
+        /* ============================= */
+        /* FORM LABELS */
+        /* ============================= */
+
+        .form-label {
+            margin-bottom: 6px;
+            color: #17202a;
+        }
+
+
+        /* ============================= */
+        /* FORM CONTROLS */
+        /* ============================= */
+
+        .form-control,
+        .form-select {
+            min-height: 38px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+        }
+
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: #17a2b8;
+                box-shadow: 0 0 0 0.15rem rgba(23,162,184,.15);
+            }
+
+
+        /* ============================= */
+        /* TABLE */
+        /* ============================= */
+
+        .table {
+            font-size: 14px;
+        }
+
+
+            .table thead th {
+                font-weight: 600;
+                white-space: nowrap;
+                
+            }
+
+
+            .table td {
+                vertical-align: middle;
+            }
+
+
+        /* ============================= */
+        /* BUTTONS */
+        /* ============================= */
+
+        .btn {
+            border-radius: 4px;
+        }
+
+
+        /* ============================= */
+        /* HR */
+        /* ============================= */
+
+        hr {
+            opacity: .15;
+        }
+
+    </style>
+
 }

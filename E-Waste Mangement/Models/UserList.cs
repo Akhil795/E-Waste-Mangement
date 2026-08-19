@@ -1,4 +1,4 @@
-﻿namespace E_Waste_Mangement.Models
+﻿namespace E_Waste_Management.Models
 {
     public class UserList
     {

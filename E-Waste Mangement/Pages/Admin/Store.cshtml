@@ -1,0 +1,211 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.StoreModel
+
+<div class="card p-4">
+
+    <h2 class="text-center text-info mb-4">
+        Store
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Store.Id" />
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <label><b>State</b></label>
+
+                <select asp-for="Store.StateId"
+                        asp-items="Model.States"
+                        class="form-control">
+
+                    <option value="">-- Select State --</option>
+
+                </select>
+
+                <span asp-validation-for="Store.StateId"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label><b>Store Name</b></label>
+
+                <input asp-for="Store.StoreName"
+                       class="form-control"
+                       placeholder="Enter Store Name" />
+
+                <span asp-validation-for="Store.StoreName"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label><b>Remarks</b></label>
+
+                <textarea asp-for="Store.Remarks"
+                          class="form-control"
+                          rows="1"></textarea>
+
+            </div>
+
+        </div>
+
+        <br />
+
+        <div class="text-center">
+
+            <button class="btn btn-success px-5">
+
+                @(Model.Store.Id == 0 ? "Add Store" : "Update Store")
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<br />
+
+<div class="card p-4">
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+
+            <a asp-page-handler="ExportExcel"
+               class="btn btn-success">
+
+                Excel
+
+            </a>
+
+            <button class="btn btn-primary"
+                    onclick="window.print()">
+
+                Print
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <h3 class="text-center text-success">
+
+        Store List
+
+    </h3>
+
+    <br />
+
+    <table id="storeTable"
+           class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>#</th>
+
+                <th>State</th>
+
+                <th>Store</th>
+
+                <th>Remarks</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int i = 1;
+            }
+
+            @foreach (var item in Model.StoreList)
+            {
+                <tr>
+
+                    <td>@i</td>
+
+                    <td>@item.State?.StateName</td>
+
+                    <td>@item.StoreName</td>
+
+                    <td>@item.Remarks</td>
+
+                    <td>
+
+                        <a asp-page="./Store"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a asp-page="./Store"
+                           asp-page-handler="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this Store?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                i++;
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        $(document).ready(function(){
+
+            $('#storeTable').DataTable({
+                pageLength:10,
+                searching:true,
+                ordering:true
+            });
+
+            setTimeout(function(){
+
+                $(".alert").fadeOut();
+
+            },3000);
+
+        });
+
+    </script>
+
+}

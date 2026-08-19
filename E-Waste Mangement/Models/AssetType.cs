@@ -11,6 +11,12 @@ namespace E_Waste_Management.Models
 
         //public string? AssetOtherInfo { get; set; }
 
+        // Asset Image
+        public string? ImagePath { get; set; }
+
+        // Asset Other Information
+        public string? AssetOtherInfo { get; set; }
+
         [Required]
         public string? Make { get; set; }
 
@@ -31,6 +37,7 @@ namespace E_Waste_Management.Models
         [DataType(DataType.Date)]
         public DateTime? WarrantyEndDate { get; set; }
         public string? VendorName { get; set; }
+       
         public string? VendorAddress { get; set; }
         public string? VendorEmail { get; set; }
 

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace E_Waste_Mangement.Migrations
+namespace E_Waste_Management.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20260520071255_AddIssueAssetTables")]

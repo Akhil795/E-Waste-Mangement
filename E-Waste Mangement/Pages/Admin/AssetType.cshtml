@@ -1,207 +1,646 @@
 ﻿@page
 @model E_Waste_Management.Pages.Admin.AssetTypeModel
 
-<div class="container mt-4">
+<div class="container-fluid mt-4">
 
-    <h3 class="text-center text-info fw-bold mb-4">Asset Type</h3>
+    <!-- ===================================================== -->
+    <!-- PAGE HEADER -->
+    <!-- ===================================================== -->
 
-    <div class="card shadow p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
 
-        <form method="post" enctype="multipart/form-data">
+        <div>
+            <h3 class="text-info fw-bold mb-1">
+                Asset Type Management
+            </h3>
 
-            @if (Model.Asset != null && Model.Asset.Id > 0)
-            {
-                <input type="hidden" asp-for="Asset.Id" />
-            }
+            <small class="text-muted">
+                Manage asset types, warranty, vendor and location information
+            </small>
+        </div>
 
-            <!-- 🔥 VALIDATION SUMMARY -->
-            <div asp-validation-summary="All" class="text-danger"></div>
+        <div>
+            <span class="badge bg-primary">
+                Total Assets: @Model.AssetList.Count
+            </span>
+        </div>
 
-            <div class="row g-3">
+    </div>
 
-                <!-- Asset Name -->
-                <div class="col-md-3">
-                    <label>Asset Type *</label>
-                    <input asp-for="Asset.AssetName" class="form-control" placeholder="Enter Asset Type" />
-                    <span asp-validation-for="Asset.AssetName" class="text-danger"></span>
-                </div>
 
-                <!-- Make -->
-                <div class="col-md-3">
-                    <label>Make *</label>
-                    <input asp-for="Asset.Make" class="form-control" placeholder="Enter Make" />
-                    <span asp-validation-for="Asset.Make" class="text-danger"></span>
-                </div>
+    <!-- ===================================================== -->
+    <!-- SUCCESS / ERROR -->
+    <!-- ===================================================== -->
 
-                <!-- Model -->
-                <div class="col-md-3">
-                    <label>Model *</label>
-                    <input asp-for="Asset.Model" class="form-control" placeholder="Enter Model" />
-                    <span asp-validation-for="Asset.Model" class="text-danger"></span>
-                </div>
+    @if (TempData["Success"] != null)
+    {
+        <div id="successAlert"
+             class="alert alert-success alert-dismissible fade show">
 
-                <!-- Specification -->
-                <div class="col-md-3">
-                    <label>Specification</label>
-                    <textarea asp-for="Asset.Specification" class="form-control"></textarea>
-                </div>
+            <strong>Success!</strong>
+            @TempData["Success"]
 
-                <!-- Warranty -->
-                <div class="col-md-3">
-                    <label>Warranty/AMC *</label>
-                    <select asp-for="Asset.WarrantyStatus" class="form-control">
-                        <option value="">-- Select Option --</option>
-                        <option>In Warranty</option>
-                        <option>Out of Warranty</option>
-                    </select>
-                    <span asp-validation-for="Asset.WarrantyStatus" class="text-danger"></span>
-                </div>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
 
-                <!-- Start Date -->
-                <div class="col-md-3">
-                    <label>Start Date</label>
-                    <input asp-for="Asset.WarrantyStartDate" type="date" class="form-control" />
-                </div>
+        </div>
+    }
 
-                <!-- End Date -->
-                <div class="col-md-3">
-                    <label>End Date</label>
-                    <input asp-for="Asset.WarrantyEndDate" type="date" class="form-control" />
-                </div>
 
-                <!-- Vendor Name -->
-                <div class="col-md-3">
-                    <label>Vendor Name</label>
-                    <input asp-for="Asset.VendorName" class="form-control" />
-                </div>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
 
-                <!-- Vendor Address -->
-                <div class="col-md-3">
-                    <label>Vendor Address</label>
-                    <input asp-for="Asset.VendorAddress" class="form-control" />
-                </div>
+            <strong>Error!</strong>
+            @TempData["Error"]
 
-                <!-- Email -->
-                <div class="col-md-3">
-                    <label>Email</label>
-                    <input asp-for="Asset.VendorEmail" class="form-control" />
-                    <span asp-validation-for="Asset.VendorEmail" class="text-danger"></span>
-                </div>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
 
-                <!-- 🔥 FIXED Contact -->
-                <div class="col-md-3">
-                    <label>Contact No *</label>
-                    <input asp-for="Asset.VendorContact"
-                           class="form-control"
-                           maxlength="12"
-                           oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
-                    <span asp-validation-for="Asset.VendorContact" class="text-danger"></span>
-                </div>
+        </div>
+    }
 
-                <!-- Purchased -->
-                <div class="col-md-3">
-                    <label>Purchased *</label>
-                    <select asp-for="Asset.Purchased" class="form-control">
-                        <option value="">-- Select --</option>
-                        <option>Yes</option>
-                        <option>No</option>
-                    </select>
-                    <span asp-validation-for="Asset.Purchased" class="text-danger"></span>
-                </div>
 
-                <!-- Price -->
-                <div class="col-md-3">
-                    <label>Asset Value</label>
-                    @* <input asp-for="Asset.UnitPrice" class="form-control" /> *@
-                    <input asp-for="Asset.UnitPrice"
-                           type="number"
-                           step="0.01"
-                           class="form-control" />
-                </div>
+    <!-- ===================================================== -->
+    <!-- ASSET FORM -->
+    <!-- ===================================================== -->
 
-                <!-- Life -->
-                <div class="col-md-3">
-                    <label>Productive Life *</label>
-                    <select asp-for="Asset.ProductiveLife" class="form-control">
-                        <option value="">-- Select --</option>
-                        <option>1 Year</option>
-                        <option>3 Years</option>
-                        <option>5 Years</option>
-                    </select>
-                    <span asp-validation-for="Asset.ProductiveLife" class="text-danger"></span>
-                </div>
+    <div class="card shadow-sm border-0 mb-4">
 
-                <!-- Document -->
-                <div class="col-md-3">
-                    <label>Document</label>
-                    <input type="file" asp-for="DocumentFile" class="form-control" />
-                </div>
+        <div class="card-header bg-white">
 
-                <!-- Remarks -->
-                <div class="col-md-6">
-                    <label>Remarks</label>
-                    <textarea asp-for="Asset.Remarks" class="form-control"></textarea>
-                </div>
-
-                <!-- Location -->
-                <div class="col-md-3">
-                    <label>Location</label>
-                    <select asp-for="Asset.LocationId" asp-items="Model.Locations" class="form-control">
-                        <option value="">-- Select Location --</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <!-- SUBMIT BUTTON -->
-
-            <div class="text-center mt-4">
+            <h5 class="mb-0 text-primary fw-bold">
 
                 @if (Model.Asset != null && Model.Asset.Id > 0)
                 {
-                    <button type="submit" class="btn btn-warning px-5">
-                        Update Asset Type
-                    </button>
+                    <span>Edit Asset Type</span>
                 }
                 else
                 {
-                    <button type="submit" class="btn btn-success px-5">
-                        Add Asset Type
-                    </button>
+                    <span>Add Asset Type</span>
                 }
+
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <form method="post"
+                  enctype="multipart/form-data"
+                  id="assetForm">
+
+                @if (Model.Asset != null && Model.Asset.Id > 0)
+                {
+                    <input type="hidden"
+                           asp-for="Asset.Id" />
+                }
+
+
+                <!-- VALIDATION SUMMARY -->
+
+                <div asp-validation-summary="All"
+                     class="text-danger validation-message">
+                </div>
+
+
+                <div class="row g-3">
+
+
+                    <!-- ================================================= -->
+                    <!-- IMAGE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Asset Type Image
+                        </label>
+
+                        <input type="file"
+                               name="ImageFile"
+                               accept=".jpg,.jpeg,.png"
+                               class="form-control" />
+
+                        <small class="text-danger">
+                            JPG, PNG, JPEG | Max 500 KB
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- ASSET TYPE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Asset Type
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="Asset.AssetName"
+                               class="form-control"
+                               placeholder="Enter Asset Type" />
+
+                        <span asp-validation-for="Asset.AssetName"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- OTHER INFORMATION -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Asset Other Information
+                        </label>
+
+                        <input asp-for="Asset.AssetOtherInfo"
+                               class="form-control"
+                               placeholder="Enter Asset Other Information" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- MAKE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Make
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="Asset.Make"
+                               class="form-control"
+                               placeholder="Enter Make" />
+
+                        <span asp-validation-for="Asset.Make"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- MODEL -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Model
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="Asset.Model"
+                               class="form-control"
+                               placeholder="Enter Model" />
+
+                        <span asp-validation-for="Asset.Model"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- SPECIFICATION -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Specification
+                        </label>
+
+                        <textarea asp-for="Asset.Specification"
+                                  class="form-control"
+                                  rows="2"
+                                  placeholder="Enter Specification">
+                        </textarea>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- WARRANTY -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Warranty/AMC
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="Asset.WarrantyStatus"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Option --
+                            </option>
+
+                            <option value="In Warranty">
+                                In Warranty
+                            </option>
+
+                            <option value="AMC">
+                                AMC
+                            </option>
+
+                            <option value="Out of Warranty">
+                                Out of Warranty
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Asset.WarrantyStatus"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- START DATE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Start Date
+                        </label>
+
+                        <input asp-for="Asset.WarrantyStartDate"
+                               type="date"
+                               class="form-control" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- END DATE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            End Date
+                        </label>
+
+                        <input asp-for="Asset.WarrantyEndDate"
+                               type="date"
+                               class="form-control" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- VENDOR NAME -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Vendor Name
+                        </label>
+
+                        <input asp-for="Asset.VendorName"
+                               class="form-control"
+                               placeholder="Enter Vendor Name" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- VENDOR ADDRESS -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Vendor Address
+                        </label>
+
+                        <input asp-for="Asset.VendorAddress"
+                               class="form-control"
+                               placeholder="Enter Vendor Address" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- EMAIL -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Email
+                        </label>
+
+                        <input asp-for="Asset.VendorEmail"
+                               type="email"
+                               class="form-control"
+                               placeholder="Enter Email" />
+
+                        <span asp-validation-for="Asset.VendorEmail"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- CONTACT -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Contact No
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="Asset.VendorContact"
+                               class="form-control"
+                               maxlength="12"
+                               placeholder="Enter Contact Number"
+                               oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+
+                        <span asp-validation-for="Asset.VendorContact"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PURCHASED -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Purchased
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="Asset.Purchased"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select --
+                            </option>
+
+                            <option value="Yes">
+                                Yes
+                            </option>
+
+                            <option value="No">
+                                No
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Asset.Purchased"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- ASSET VALUE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Asset Value
+                        </label>
+
+                        <input asp-for="Asset.UnitPrice"
+                               type="number"
+                               step="0.01"
+                               class="form-control"
+                               placeholder="Enter Asset Value" />
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- PRODUCTIVE LIFE -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Productive Life
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="Asset.ProductiveLife"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select --
+                            </option>
+
+                            <option value="1 Year">
+                                1 Year
+                            </option>
+
+                            <option value="3 Years">
+                                3 Years
+                            </option>
+
+                            <option value="5 Years">
+                                5 Years
+                            </option>
+
+                            <option value="7 Years">
+                                7 Years
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Asset.ProductiveLife"
+                              class="text-danger validation-message">
+                        </span>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- DOCUMENT -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Document
+                        </label>
+
+                        <input type="file"
+                               asp-for="DocumentFile"
+                               class="form-control"
+                               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+
+                        <small class="text-danger">
+
+                            JPG, PNG, JPEG, PDF, DOC
+
+                            <br />
+
+                            Maximum Size: 5 MB
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- REMARKS -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-6">
+
+                        <label class="form-label fw-semibold">
+                            Remarks
+                        </label>
+
+                        <textarea asp-for="Asset.Remarks"
+                                  class="form-control"
+                                  rows="2"
+                                  placeholder="Enter Remarks">
+                        </textarea>
+
+                    </div>
+
+
+                    <!-- ================================================= -->
+                    <!-- MULTIPLE LOCATION -->
+                    <!-- ================================================= -->
+
+                    <div class="col-lg-3">
+
+                        <label class="form-label fw-semibold">
+                            Location
+                        </label>
+
+                        <select asp-for="SelectedLocationIds"
+                                asp-items="Model.Locations"
+                                class="form-select"
+                                multiple
+                                size="4">
+
+                        </select>
+
+                        <small class="text-muted">
+
+                            Hold <strong>Ctrl</strong> to select multiple locations.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================================= -->
+                <!-- SUBMIT -->
+                <!-- ================================================= -->
+
+                <div class="text-center mt-4">
+
+                    @if (Model.Asset != null && Model.Asset.Id > 0)
+                    {
+                        <button type="submit"
+                                class="btn btn-warning px-5">
+
+                            <i class="fas fa-edit"></i>
+                            Update Asset Type
+
+                        </button>
+
+                        <a asp-page="./AssetType"
+                           class="btn btn-secondary px-4 ms-2">
+
+                            Cancel
+
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="submit"
+                                class="btn btn-success px-5">
+
+                            <i class="fas fa-plus-circle"></i>
+                            Add Asset Type
+
+                        </button>
+                    }
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- ASSET LIST -->
+    <!-- ===================================================== -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h5 class="mb-0 text-success fw-bold">
+                    Assets List
+                </h5>
+
+                <span class="badge bg-primary">
+                    @Model.AssetList.Count Records
+                </span>
 
             </div>
 
-            <!-- SUCCESS MESSAGE -->
-            @* @if (TempData["Success"] != null)
-            {
-                <div class="alert alert-success text-center">
-                    @TempData["Success"]
-                </div>
-            } *@
-            @if (TempData["Success"] != null)
-            {
-                <div id="successAlert"
-                     class="alert alert-success text-center"
-                     style="position:fixed;
-                    top:20px;
-                    right:20px;
-                    z-index:9999;
-                    width:300px;">
-                    @TempData["Success"]
-                </div>
-            }
-        </form>
-    </div>
+        </div>
 
-    <!-- TABLE -->
-    <div class="card mt-4 shadow p-3">
-        <h5 class="text-center text-success">Assets List</h5>
-        <div class="table-responsive">
-                <table class="table table-bordered mt-3">
-                    <thead>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table id="assetTable"
+                       class="table table-bordered table-hover table-striped w-100">
+
+                    <thead class="table-dark">
+
                         <tr>
+
                             <th>S.No.</th>
+                            <th>Asset Image</th>
                             <th>Asset Type</th>
                             <th>Make</th>
                             <th>Model</th>
@@ -215,113 +654,552 @@
                             <th>Contact Number</th>
                             <th>Purchased</th>
                             <th>Asset Value</th>
-                            <th>productive Life</th>
+                            <th>Productive Life</th>
                             <th>Location</th>
-                            <th>Remark</th>
                             <th>Document</th>
                             <th>Action</th>
-                    
-                    
+                            <th>Remark</th>
+
                         </tr>
+
                     </thead>
 
+
                     <tbody>
-                        @if (Model.AssetList != null && Model.AssetList.Count > 0)
+
+                        @if (Model.AssetList != null &&
+                             Model.AssetList.Count > 0)
                         {
                             int i = 1;
+
                             foreach (var item in Model.AssetList)
                             {
                                 <tr>
-                                    <td>@i</td>
-                                    <td>@item.AssetName</td> <!-- FIXED -->
-                                    <td>@item.Make</td>
-                                    <td>@item.Model</td>
-                                    <td>@item.Specification</td>
-                                    <td>@item.WarrantyStatus</td>
-                                    <td>@item.WarrantyStartDate</td>
-                                    <td>@item.WarrantyEndDate</td>
-                                    <td>@item.VendorName</td>
-                                    <td>@item.VendorAddress</td>
-                                    <td>@item.VendorEmail</td>
-                                    <td>@item.VendorContact</td>
-                                    <td>@item.Purchased</td>
-                                    <td>@item.UnitPrice</td>
-                                    <td>@item.ProductiveLife</td>
-                                    <td>@item.Location?.LocationName</td>
-                                    <td>@item.Remarks</td>
-                                    @* <td>@item.DocumentPath</td> *@
-                                    <td>
-                                        @if (!string.IsNullOrEmpty(item.DocumentPath))
-                                        {
-                                            <a href="@item.DocumentPath" target="_blank" class="btn btn-sm btn-primary">
-                                                View
-                                            </a>
 
-                                            <a href="@item.DocumentPath" download class="btn btn-sm btn-success ms-2">
-                                                Download
+                                    <td>
+                                        @i
+                                    </td>
+
+
+                                    <!-- IMAGE -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                                        {
+                                            <a href="@item.ImagePath"
+                                               target="_blank">
+
+                                                <img src="@item.ImagePath"
+                                                     width="60"
+                                                     height="60"
+                                                     style="object-fit:cover;border-radius:8px;" />
+
                                             </a>
                                         }
-                                         else
-                        {
+                                        else
+                                        {
                                             <span class="text-danger">
-
-                                                NOT UPLOADED!
-
+                                                No Image
                                             </span>
-                        }
+                                        }
+
                                     </td>
-                                <td>
 
-                                    <!-- EDIT BUTTON -->
-                                    <a asp-page="/Admin/AssetType"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-sm btn-warning">
 
-                                        Edit
+                                    <td>
+                                        @item.AssetName
+                                    </td>
 
-                                    </a>
 
-                                    <!-- DELETE BUTTON -->
-                                    <a asp-page="/Admin/DeleteAssetType"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-sm btn-danger ms-2"
-                                       onclick="return confirm('Are you sure you want to delete this asset type?')">
+                                    <td>
+                                        @item.Make
+                                    </td>
 
-                                        Delete
 
-                                    </a>
+                                    <td>
+                                        @item.Model
+                                    </td>
 
-                                </td>
 
-                            
+                                    <td>
+                                        @item.Specification
+                                    </td>
+
+
+                                    <!-- WARRANTY -->
+
+                                    <td>
+
+                                        @if (item.WarrantyStatus == "In Warranty" ||
+                                             item.WarrantyStatus == "Warranty")
+                                        {
+                                            <span class="badge bg-success">
+                                                In Warranty
+                                            </span>
+                                        }
+                                        else if (item.WarrantyStatus == "AMC")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                AMC
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Out of Warranty
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <td>
+                                        @item.WarrantyStartDate?.ToString("dd-MM-yyyy")
+                                    </td>
+
+
+                                    <td>
+                                        @item.WarrantyEndDate?.ToString("dd-MM-yyyy")
+                                    </td>
+
+
+                                    <td>
+                                        @item.VendorName
+                                    </td>
+
+
+                                    <td>
+                                        @item.VendorAddress
+                                    </td>
+
+
+                                    <td>
+                                        @item.VendorEmail
+                                    </td>
+
+
+                                    <td>
+                                        @item.VendorContact
+                                    </td>
+
+
+                                    <td>
+                                        @item.Purchased
+                                    </td>
+
+
+                                    <td class="text-end">
+
+                                        @if (item.UnitPrice.HasValue)
+                                        {
+                                            @:₹ @item.UnitPrice.Value.ToString("N2")
+                                        }
+
+                                    </td>
+
+
+                                    <td>
+                                        @item.ProductiveLife
+                                    </td>
+
+
+                                    <td>
+                                        @item.Location?.LocationName
+                                    </td>
+
+
+                                    <!-- DOCUMENT -->
+
+                                    <td>
+
+                                        @if (!string.IsNullOrEmpty(item.DocumentPath))
+                                        {
+                                            <a href="@item.DocumentPath"
+                                               target="_blank"
+                                               class="btn btn-primary btn-sm">
+
+                                                View
+
+                                            </a>
+
+                                            <a href="@item.DocumentPath"
+                                               download
+                                               class="btn btn-success btn-sm">
+
+                                                Download
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">
+                                                NOT UPLOADED!
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ACTION -->
+
+                                    <td style="white-space:nowrap;">
+
+                                        <a asp-page="./AssetType"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-warning btn-sm">
+
+                                            <i class="fas fa-edit"></i>
+
+                                        </a>
+
+
+                                        <a asp-page="./AssetType"
+                                           asp-page-handler="Delete"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Are you sure you want to delete this Asset?');">
+
+                                            <i class="fas fa-trash"></i>
+
+                                        </a>
+
+                                    </td>
+
+
+                                    <td>
+                                        @item.Remarks
+                                    </td>
+
                                 </tr>
+
                                 i++;
                             }
                         }
-                        else
-                        {
-                            <tr>
-                                <td colspan="8" class="text-center">No Data Found</td>
-                            </tr>
-                        }
+
                     </tbody>
+
                 </table>
+
+            </div>
+
         </div>
+
     </div>
 
 </div>
 
-@section Scripts {
 
+@section Scripts
+{
     <partial name="_ValidationScriptsPartial" />
 
-    <script>
-        setTimeout(function () {
-            var alertBox = document.getElementById("successAlert");
 
-            if (alertBox) {
-                alertBox.style.display = "none";
-            }
-        }, 3000);
+    <!-- ===================================================== -->
+    <!-- VALIDATION STYLE -->
+    <!-- ===================================================== -->
+
+    <style>
+
+        .field-validation-error {
+            display: none;
+        }
+
+        .input-validation-error {
+            border: 2px solid #dc3545 !important;
+        }
+
+        .validation-message {
+            display: none;
+        }
+
+        #assetTable th {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        #assetTable td {
+            vertical-align: middle;
+        }
+
+    </style>
+
+
+    <!-- ===================================================== -->
+    <!-- SWEET ALERT -->
+    <!-- ===================================================== -->
+
+    <!--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>-->
+    <!-- jQuery FIRST -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- Required for Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!-- Required for PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+    <!-- DataTables Buttons -->
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+
+    <!-- Excel / PDF / Print -->
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+    <!-- Fixed Header -->
+    <script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+
+    <script>
+
+        $(function () {
+
+            $("#assetForm").submit(function (e) {
+
+                $(".validation-message").hide();
+
+                if (!$("#assetForm").valid()) {
+
+                    e.preventDefault();
+
+                    Swal.fire({
+
+                        icon: "warning",
+
+                        title: "Required Fields",
+
+                        text: "Please complete all mandatory fields before saving."
+
+                    });
+
+                    $(".input-validation-error")
+                        .first()
+                        .focus();
+
+                    return false;
+                }
+
+            });
+
+
+            // ------------------------------------------
+            // FIELD VALIDATION
+            // ------------------------------------------
+
+            $("input, select, textarea").on(
+                "blur change",
+                function () {
+
+                    $(this).valid();
+
+                    if ($(this).hasClass(
+                        "input-validation-error")) {
+
+                        $(this)
+                            .next(".validation-message")
+                            .show();
+
+                    }
+                    else {
+
+                        $(this)
+                            .next(".validation-message")
+                            .hide();
+
+                    }
+
+                });
+
+
+            // ------------------------------------------
+            // SUCCESS MESSAGE
+            // ------------------------------------------
+
+            setTimeout(function () {
+
+                $("#successAlert").fadeOut("slow");
+
+            }, 3000);
+
+        });
+
     </script>
+
+
+    <!-- ===================================================== -->
+    <!-- DATATABLE -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        $(document).ready(function () {
+
+            // Make sure there is only ONE DataTable instance
+
+            if ($.fn.DataTable.isDataTable("#assetTable")) {
+
+                $("#assetTable")
+                    .DataTable()
+                    .destroy();
+
+            }
+
+
+            var table = $("#assetTable").DataTable({
+
+                responsive: false,
+
+                fixedHeader: true,
+
+                scrollX: true,
+
+                pageLength: 10,
+
+                lengthMenu: [
+                    [10, 25, 50, 100, -1],
+                    [10, 25, 50, 100, "All"]
+                ],
+
+                dom: "lBfrtip",
+
+                buttons: [
+
+                    {
+                        extend: "excel",
+                        text: "Excel",
+                        title: "GAIL (India) Limited - Asset List",
+
+                        exportOptions: {
+                            columns: ":not(:eq(18))"
+                        }
+                    },
+
+                    {
+                        extend: "pdf",
+                        text: "PDF",
+                        title: "GAIL (India) Limited - Asset List",
+
+                        orientation: "landscape",
+
+                        pageSize: "A4",
+
+                        exportOptions: {
+                            // columns: ":not(:eq(18))"
+                            columns: [3,4,5,7,8,9,10,11,12,13,14,15,16,17,19]
+
+                        }
+                    },
+
+                    {
+                        extend: "print",
+                        text: "Print",
+                        title: "GAIL (India) Limited - Asset List",
+
+                        exportOptions: {
+                            columns: ":not(:eq(18))"
+                        }
+                    }
+
+                ]
+
+            });
+
+        });
+
+    </script>
+}
+
+@section Styles
+{
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css" />
+
+
+          <style>
+
+              /* DataTables top controls */
+.dataTables_wrapper .dataTables_length {
+    margin-bottom: 15px;
+    margin-right: 15px;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 15px;
+}
+
+/* Show entries dropdown */
+.dataTables_wrapper .dataTables_length select {
+    margin: 0 6px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background-color: #fff;
+    min-width: 60px;
+}
+
+/* Excel / PDF / Print buttons */
+.dataTables_wrapper .dt-buttons {
+    margin-bottom: 15px;
+    margin-left: 10px;
+}
+
+.dataTables_wrapper .dt-buttons .dt-button {
+    margin-right: 8px !important;
+    padding: 8px 18px !important;
+    border: 1px solid #adb5bd !important;
+    border-radius: 5px !important;
+    background: #f8f9fa !important;
+    color: #212529 !important;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Excel */
+.dataTables_wrapper .dt-buttons .buttons-excel {
+    background: #198754 !important;
+    color: white !important;
+    border-color: #198754 !important;
+}
+
+/* PDF */
+.dataTables_wrapper .dt-buttons .buttons-pdf {
+    background: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+/* Print */
+.dataTables_wrapper .dt-buttons .buttons-print {
+    background: #0d6efd !important;
+    color: white !important;
+    border-color: #0d6efd !important;
+}
+
+/* Search box */
+.dataTables_wrapper .dataTables_filter input {
+    margin-left: 8px;
+    padding: 7px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+/* Add spacing between top controls */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dt-buttons,
+.dataTables_wrapper .dataTables_filter {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+          </style>
+
 }

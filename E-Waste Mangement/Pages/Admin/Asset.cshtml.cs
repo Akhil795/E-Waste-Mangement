@@ -132,16 +132,24 @@ namespace E_Waste_Management.Pages.Admin
 
         }
 
-        private string UploadFile(IFormFile file)
+        private string? UploadFile(IFormFile? file)
         {
-            if (file == null) return null;
+            if (file == null)
+                return null;
 
-            string folder = Path.Combine(_env.WebRootPath, "uploads/assets");
+            string folder = Path.Combine(
+                _env.WebRootPath,
+                "uploads",
+                "assets"
+            );
 
             if (!Directory.Exists(folder))
                 Directory.CreateDirectory(folder);
 
-            string fileName = Guid.NewGuid() + Path.GetExtension(file.FileName);
+            string fileName =
+                Guid.NewGuid().ToString() +
+                Path.GetExtension(file.FileName);
+
             string path = Path.Combine(folder, fileName);
 
             using (var stream = new FileStream(path, FileMode.Create))

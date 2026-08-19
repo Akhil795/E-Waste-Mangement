@@ -48,5 +48,15 @@ namespace E_Waste_Management.Models
         public string? QrImage { get; set; }
 
         public string? Status { get; set; }// it connect form issueasset
+
+        public string? BarcodeId { get; set; }
+
+        public string? Barcode { get; set; }
+
+        public string? QrCode { get; set; }
+
+        public string? AssetStatus { get; set; }
+
+        public string? Availability { get; set; }
     }
 }

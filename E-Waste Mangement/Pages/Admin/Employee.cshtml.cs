@@ -1,3 +1,4 @@
+using E_Waste_Management.Models.ViewModels;
 using E_Waste_Management.Data;
 using E_Waste_Management.Models;
 using E_Waste_Management.Services;
@@ -5,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace E_Waste_Management.Pages.Admin
 {
@@ -20,10 +22,16 @@ namespace E_Waste_Management.Pages.Admin
             _excelService = excelService;
         }
 
-        [BindProperty]
-        public Employee Employee { get; set; } = new();
+        //[BindProperty]
+        //public Employee Employee { get; set; } = new();
 
-        public List<SelectListItem> EmploymentTypes { get; set; } = new();
+        [BindProperty]
+        public GailEmployeeVM GailEmployee { get; set; } = new();
+
+        [BindProperty]
+        public CommonEmployeeVM CommonEmployee { get; set; } = new();
+
+        //public List<SelectListItem> EmploymentTypes { get; set; } = new();
         public List<SelectListItem> EmployeeTypeList { get; set; } = new();
         public List<SelectListItem> Locations { get; set; } = new(); //taking data form Location and sublocation
         public List<SelectListItem> SubLocations { get; set; } = new();
@@ -32,6 +40,12 @@ namespace E_Waste_Management.Pages.Admin
         public List<Employee> GailEmployeeList { get; set; } = new();// for seprate list
 
         public List<Employee> CommonEmployeeList { get; set; } = new();
+
+        public bool IsEdit { get; set; }
+
+        public string EditEmployeeType { get; set; } = "";
+
+
         public void LoadDropdowns()
         {
            
@@ -102,90 +116,228 @@ namespace E_Waste_Management.Pages.Admin
                 }).ToList();
 
             // EDIT LOAD
+
             if (id != null)
             {
-                Employee = _context.Employees
-                    .FirstOrDefault(x => x.Id == id);
+                IsEdit = true;
 
-                if (Employee == null)
+                var emp = _context.Employees.FirstOrDefault(x => x.Id == id);
+
+                if (emp != null)
                 {
-                    Employee = new Employee();
+                    var empType = _context.EmployeeTypes
+                        .FirstOrDefault(x => x.Id == emp.EmployeeTypeId);
+
+                    if (empType != null && empType.EmployeeTypeName == "GAIL EMPLOYEE")
+                    {
+                        EditEmployeeType = "GAIL";
+
+                        GailEmployee = new GailEmployeeVM
+                        {
+                            Id = emp.Id,
+                            EmployeeTypeId = emp.EmployeeTypeId,
+                            Name = emp.Name,
+                            Designation = emp.Designation,
+                            Department = emp.Department,
+                            Email = emp.Email,
+                            Mobile = emp.Mobile,
+                            CPFNo = emp.CPFNo,
+                            Grade = emp.Grade,
+                            DateOfBirth = emp.DateOfBirth,
+                            JoiningDate = emp.JoiningDate,
+                            LocationId = emp.LocationId,
+                            SubLocationId = emp.SubLocationId
+                        };
+                    }
+                    else
+                    {
+                        EditEmployeeType = "COMMON";
+                        CommonEmployee = new CommonEmployeeVM
+                        {
+                            Id = emp.Id,
+                            EmployeeTypeId = emp.EmployeeTypeId,
+                            Name = emp.Name,
+                            Designation = emp.Designation,
+                            Department = emp.Department,
+                            HODCPFNo = emp.HODCPFNo,
+                            HODName = emp.HODName,
+                            HODDesignation = emp.HODDesignation,
+                            HODDepartment = emp.HODDepartment,
+                            JoiningDate = emp.JoiningDate
+                        };
+                    }
                 }
             }
         }
 
-
-        public IActionResult OnPost()
+        public IActionResult OnPostSaveGail()
         {
-            //Console.WriteLine("POST HIT");
-
+            //throw new Exception("OnPostSaveGail HIT");
+            Console.WriteLine("OnPostSaveGail HIT");
             LoadDropdowns();
 
-            //EmployeeList = _context.Employees
-            //    .Include(e => e.EmployeeType)
-            //    .Include(e => e.Location)
-            //    .Include(e => e.SubLocation)
-            //    .ToList();
+            // Remove all validation for CommonEmployee
+            ModelState.Clear();
 
-            GailEmployeeList = _context.Employees
-                .Include(e => e.EmployeeType)
-                .Include(e => e.Location)
-                .Include(e => e.SubLocation)
-                .Where(e => e.EmployeeType.EmployeeTypeName == "GAIL EMPLOYEE")
-                .ToList();
-
-            CommonEmployeeList = _context.Employees
-                .Include(e => e.EmployeeType)
-                .Include(e => e.Location)
-                .Include(e => e.SubLocation)
-                .Where(e => e.EmployeeType.EmployeeTypeName.Contains("COMMON"))
-                .ToList();
-
-            if ( !ModelState.IsValid)
+            if (!TryValidateModel(GailEmployee, nameof(GailEmployee)))
             {
+                foreach (var item in ModelState)
+                {
+                    foreach (var error in item.Value.Errors)
+                    {
+                        Console.WriteLine($"{item.Key} : {error.ErrorMessage}");
+                    }
+                }
+
+                LoadDropdowns();
                 return Page();
             }
 
-            //Add
-
-            if(Employee.Id ==0)
+            Employee emp = new Employee
             {
-                _context.Employees.Add(Employee);
-                TempData["Success"] = "Employee Added Successfully!";
+                EmployeeTypeId = GailEmployee.EmployeeTypeId,
+                Name = GailEmployee.Name,
+                Designation = GailEmployee.Designation,
+                Department = GailEmployee.Department,
+                Email = GailEmployee.Email,
+                Mobile = GailEmployee.Mobile,
+                CPFNo = GailEmployee.CPFNo,
+                Grade = GailEmployee.Grade,
+                DateOfBirth = GailEmployee.DateOfBirth,
+                JoiningDate = GailEmployee.JoiningDate,
+                LocationId = GailEmployee.LocationId,
+                SubLocationId = GailEmployee.SubLocationId,
+                CreatedOn = DateTime.Now
+            };
+
+            if (GailEmployee.Id == 0)
+            {
+                _context.Employees.Add(emp);
+
+                TempData["Success"] = "Employee Added Successfully";
             }
-
-            //Update
-
             else
             {
-                var dataInDb = _context.Employees
-                    .FirstOrDefault(x => x.Id == Employee.Id);
+                var data = _context.Employees
+                    .FirstOrDefault(x => x.Id == GailEmployee.Id);
 
-                if(dataInDb != null)
+                if (data != null)
                 {
-                    dataInDb.Name = Employee.Name;
-                    dataInDb.Designation = Employee.Designation;
-                    dataInDb.Department = Employee.Department;
-                    dataInDb.Email = Employee.Email;
-                    dataInDb.Mobile = Employee.Mobile;
-                    dataInDb.CPFNo = Employee.CPFNo;
-                    dataInDb.Grade = Employee.Grade;
-                    dataInDb.DateOfBirth = Employee.DateOfBirth;
-                    dataInDb.JoiningDate = Employee.JoiningDate;
-                    dataInDb.LocationId = Employee.LocationId;
-                    dataInDb.SubLocationId = Employee.SubLocationId;
-                    dataInDb.EmployeeTypeId = Employee.EmployeeTypeId;
+                    data.EmployeeTypeId = GailEmployee.EmployeeTypeId;
+                    data.Name = GailEmployee.Name;
+                    data.Designation = GailEmployee.Designation;
+                    data.Department = GailEmployee.Department;
+                    data.Email = GailEmployee.Email;
+                    data.Mobile = GailEmployee.Mobile;
+                    data.CPFNo = GailEmployee.CPFNo;
+                    data.Grade = GailEmployee.Grade;
+                    data.DateOfBirth = GailEmployee.DateOfBirth;
+                    data.JoiningDate = GailEmployee.JoiningDate;
+                    data.LocationId = GailEmployee.LocationId;
+                    data.SubLocationId = GailEmployee.SubLocationId;
 
-                    _context.Employees.Update(dataInDb);
+                    _context.Employees.Update(data);
 
-                    TempData["Success"] = "Employee Updated Successfully!";
-
+                    TempData["Success"] = "Employee Updated Successfully";
                 }
             }
+
             _context.SaveChanges();
+
+
+            //TempData["Success"] = "GAIL Employee Saved Successfully.";
 
             return RedirectToPage();
         }
+
+        //for common employee 
+
+        public IActionResult OnPostSaveCommon()
+        {
+          
+            Console.WriteLine("OnPostSaveCommon HIT");
+            LoadDropdowns();
+
+            // Remove all validation for GailEmployee
+            // Clear ALL validation
+            ModelState.Clear();
+
+            // Validate ONLY CommonEmployee
+            if (!TryValidateModel(CommonEmployee, nameof(CommonEmployee)))
+            {
+                foreach (var item in ModelState)
+                {
+                    foreach (var error in item.Value.Errors)
+                    {
+                        Console.WriteLine($"{item.Key} : {error.ErrorMessage}");
+                    }
+                }
+
+                LoadDropdowns();
+                return Page();
+            }
+
+            Console.WriteLine("Creating Employee Object");
+
+            Employee emp = new Employee
+            {
+                EmployeeTypeId = CommonEmployee.EmployeeTypeId,
+                Name = CommonEmployee.Name,
+                Designation = CommonEmployee.Designation,
+                Department = CommonEmployee.Department,
+                HODCPFNo = CommonEmployee.HODCPFNo,
+                HODName = CommonEmployee.HODName,
+                HODDesignation = CommonEmployee.HODDesignation,
+                HODDepartment = CommonEmployee.HODDepartment,
+                JoiningDate = CommonEmployee.JoiningDate,
+                CreatedOn = DateTime.Now
+            };
+
+            Console.WriteLine("EmployeeTypeId = " + emp.EmployeeTypeId);
+
+            if (CommonEmployee.Id == 0)
+            {
+                Console.WriteLine("Adding Employee");
+
+                _context.Employees.Add(emp);
+
+                TempData["Success"] = "Employee Added Successfully";
+            }
+            else
+            {
+                Console.WriteLine("Updating Employee");
+
+                var data = _context.Employees
+                    .FirstOrDefault(x => x.Id == CommonEmployee.Id);
+
+                if (data != null)
+                {
+                    data.EmployeeTypeId = CommonEmployee.EmployeeTypeId;
+                    data.Name = CommonEmployee.Name;
+                    data.Designation = CommonEmployee.Designation;
+                    data.Department = CommonEmployee.Department;
+                    data.HODCPFNo = CommonEmployee.HODCPFNo;
+                    data.HODName = CommonEmployee.HODName;
+                    data.HODDesignation = CommonEmployee.HODDesignation;
+                    data.HODDepartment = CommonEmployee.HODDepartment;
+                    data.JoiningDate = CommonEmployee.JoiningDate;
+
+                    _context.Employees.Update(data);
+
+                    TempData["Success"] = "Employee Updated Successfully";
+                }
+            }
+
+            Console.WriteLine("Before SaveChanges");
+
+            _context.SaveChanges();
+
+            Console.WriteLine("After SaveChanges");
+
+            return RedirectToPage();
+
+        }
+
 
         // ================= DELETE =================
 
@@ -208,19 +360,62 @@ namespace E_Waste_Management.Pages.Admin
 
 
         // to export excel sheet
-        public IActionResult OnGetExportExcel()
+
+        public IActionResult OnGetExportGailExcel()
         {
+            //var employees = _context.Employees
+            //    .Include(e => e.Location)
+            //    .Include(e => e.SubLocation)
+            //    .Include(e => e.EmployeeType)
+            //    .Where(e => e.EmployeeType.EmployeeTypeName == "GAIL EMPLOYEE")
+            //    .ToList();
+            var gailTypeId = _context.EmployeeTypes
+                .Where(x => x.EmployeeTypeName == "GAIL EMPLOYEE")
+                .Select(x => x.Id)
+                .FirstOrDefault();
+
             var employees = _context.Employees
-            .Include(e => e.Location)
-            .Include(e => e.SubLocation)
-            .ToList();
+                .Include(e => e.Location)
+                .Include(e => e.SubLocation)
+                .Where(e => e.EmployeeTypeId == gailTypeId)
+                .ToList();
 
             var fileContent = _excelService.ExportEmployeesToExcel(employees);
 
-            return File(fileContent,
+            return File(
+                fileContent,
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                "Employees.xlsx");
+                "GAIL_Employees.xlsx");
         }
+
+        public IActionResult OnGetExportCommonExcel()
+        {
+            var commonTypeId = _context.EmployeeTypes
+                .Where(x => x.EmployeeTypeName.Contains("COMMON"))
+                .Select(x => x.Id)
+                .FirstOrDefault();
+
+            var employees = _context.Employees
+                .Include(e => e.Location)
+                .Include(e => e.SubLocation)
+                .Where(e => e.EmployeeTypeId == commonTypeId)
+                .ToList();
+
+            //var employees = _context.Employees
+            //    .Include(e => e.Location)
+            //    .Include(e => e.SubLocation)
+            //    .Include(e => e.EmployeeType)
+            //    .Where(e => e.EmployeeType.EmployeeTypeName.Contains("COMMON"))
+            //    .ToList();
+
+            var fileContent = _excelService.ExportEmployeesToExcel(employees);
+
+            return File(
+                fileContent,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "Common_Employees.xlsx");
+        }
+
         // 🔥 AJAX for SubLocation
         public JsonResult OnGetSubLocations(int locationId)
         {

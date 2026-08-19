@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace E_Waste_Mangement.Migrations
+namespace E_Waste_Management.Migrations
 {
     /// <inheritdoc />
     public partial class RemoveAssetTypeName : Migration

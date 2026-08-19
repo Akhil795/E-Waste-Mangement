@@ -1,295 +1,1198 @@
-﻿
-
-@page
+﻿@page
 @model E_Waste_Management.Pages.Admin.AssetListModel
+@Html.AntiForgeryToken()
 
-<h3 class="mb-4">Asset List</h3>
+<div class="container-fluid mt-4">
 
-<div class="table-responsive">
+    <!-- =============================== -->
+    <!-- ASSET LIST CARD -->
+    <!-- =============================== -->
 
-    @* <table id="assetTable"
-           class="table table-bordered table-striped"> *@
-        <table id="assetTable" class="table table-bordered">
+    <div class="card shadow-sm border-0">
 
-        <thead class="table-light">
+        <!-- =============================== -->
+        <!-- HEADER -->
+        <!-- =============================== -->
 
-            <tr>
-                <th></th>
-                <th>S.no.</th>
-                <th>Asset Type</th>
-                <th>Make</th>
-                <th>Model</th>
-                <th>Serial No</th>
-                <th>Store</th>
-                <th>Cpmpany Code</th>
-                <th>Plant Code</th>
-                <th>SAP Asset ID</th>
-                <th>Remark</th>
-                <th>Asset Image</th>
-                <th>Serial No. Image</th>
-                <th>QR Code Image</th>
+        <div class="card-header bg-white border-bottom">
 
-            </tr>
+            <h3 class="text-center text-success fw-bold mb-0">
+                Asset List
+            </h3>
 
-        </thead>
+        </div>
 
-        <tbody>
 
-            @foreach (var item in Model.Assets)
-            {
-                <tr>
+        <!-- =============================== -->
+        <!-- BODY -->
+        <!-- =============================== -->
 
-                    <!-- PLUS BUTTON -->
-                    <td>
+        <div class="card-body">
 
-                        <button class="btn btn-sm btn-primary toggle-btn"
-                                data-id="@item.Id">
+            <div class="table-responsive">
 
-                            +
+                <table id="assetListTable"
+                       class="table table-bordered table-striped table-hover align-middle w-100">
 
-                        </button>
+                    <thead class="table-light">
 
-                    </td>
+                        <tr>
 
-                    @* <td>@item.Id</td> *@
-                    <td>@(Model.Assets.IndexOf(item) + 1)</td>
-                    <td>@item.AssetName</td>
-                    <td>@item.Make</td>
-                    <td>@item.Model</td>
-                    <td>@item.SerialNo</td>
-                    <td>@item.Store?.StoreName</td>
-                    <td>@item.CompanyCode</td>
-                    <td>@item.PlantCode</td>
-                    <td>@item.SapAssetId</td>
-                    <td>@item.Remarks</td>
+                            <!-- + BUTTON -->
+                            <th style="width:50px;"></th>
 
-                    <!-- IMAGE -->
-                    <td>
+                            <!-- MAIN FIELDS -->
 
-                        @if (!string.IsNullOrEmpty(item.AssetImage))
+                            <th>S.No.</th>
+
+                            <th>Asset Type</th>
+
+                            <th>Make</th>
+
+                            <th>Model</th>
+
+                            <th>SAP Asset ID</th>
+
+                            <th>Serial No.</th>
+
+                            <!-- These will be added when properties exist -->
+                            <th>Barcode ID</th>
+
+                            <th>Plant Code</th>
+
+                            <th>Company Code</th>
+
+                            <th>Acquisition</th>
+
+                            <th>Asset Image</th>
+
+                            <th>Serial No. Image</th>
+
+                            <th>QR Code Image</th>
+
+                            <th>Barcode</th>
+
+                            <th>QR Code</th>
+
+                            <th>Store Name</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        @if (Model.Assets.Any())
                         {
-                            <a href="@item.AssetImage"
-                               target="_blank"
-                               class="btn btn-sm btn-primary">
+                            int i = 1;
 
-                                View
+                            foreach (var item in Model.Assets)
+                            {
 
-                            </a>
+                              
 
-                            <br />
+                                   <tr data-id="@item.Id"
+                                        data-remarks="@item.Remarks"
+                                        data-store-id="@item.StoreId"
+                                        data-store-name="@item.Store?.StoreName"
+                                        data-status="@item.Status">
 
-                            <a href="@item.AssetImage"
-                               download
-                               class="btn btn-sm btn-success mt-1">
 
-                                Download
+                                    <!-- ====================== -->
+                                    <!-- PLUS BUTTON -->
+                                    <!-- ====================== -->
 
-                            </a>
+                                    <td class="details-control text-center">
+
+                                        <button type="button"
+                                                class="btn btn-primary btn-sm details-btn"
+                                                style="width:30px;height:30px;padding:0;">
+
+                                            +
+
+                                        </button>
+
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- S.NO -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @i
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- ASSET TYPE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.AssetType?.AssetName
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- MAKE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.Make
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- MODEL -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.Model
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- SAP ASSET ID -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.SapAssetId
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- SERIAL NO -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.SerialNo
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- BARCODE ID -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @* Add when BarcodeId is available *@
+                                        -
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- PLANT CODE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.PlantCode
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- COMPANY CODE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.CompanyCode
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- ACQUISITION -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.Acquisition
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- ASSET IMAGE -->
+                                    <!-- ====================== -->
+
+                                    <td class="text-center">
+
+                                        @if (!string.IsNullOrEmpty(item.AssetImage))
+                                        {
+                                            <a href="@item.AssetImage"
+                                               target="_blank"
+                                               class="btn btn-sm btn-outline-success">
+
+                                                VIEW
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">
+                                                NOT UPLOADED!
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- SERIAL IMAGE -->
+                                    <!-- ====================== -->
+
+                                    <td class="text-center">
+
+                                        @if (!string.IsNullOrEmpty(item.SerialImage))
+                                        {
+                                            <a href="@item.SerialImage"
+                                               target="_blank"
+                                               class="btn btn-sm btn-outline-success">
+
+                                                VIEW
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">
+                                                NOT UPLOADED!
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- QR CODE IMAGE -->
+                                    <!-- ====================== -->
+
+                                    <td class="text-center">
+
+                                        @if (!string.IsNullOrEmpty(item.QrImage))
+                                        {
+                                            <a href="@item.QrImage"
+                                               target="_blank"
+                                               class="btn btn-sm btn-outline-success">
+
+                                                VIEW
+
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">
+                                                NOT UPLOADED!
+                                            </span>
+                                        }
+
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- BARCODE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        -
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- QR CODE -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        -
+                                    </td>
+
+
+                                    <!-- ====================== -->
+                                    <!-- STORE NAME -->
+                                    <!-- ====================== -->
+
+                                    <td>
+                                        @item.Store?.StoreName
+                                    </td>
+
+                                </tr>
+
+                                i++;
+                            }
                         }
                         else
                         {
-                            <span class="text-danger">
+                            <tr>
 
-                                NOT UPLOADED!
+                                <td colspan="17"
+                                    class="text-center text-muted">
 
-                            </span>
+                                    No assets found.
+
+                                </td>
+
+                            </tr>
                         }
 
-                    </td>
-                    @* Serial Image *@
-                    <td>
+                    </tbody>
 
-                        @if (!string.IsNullOrEmpty(item.SerialImage))
-                        {
-                            <a href="@item.SerialImage"
-                               target="_blank"
-                               class="btn btn-sm btn-primary">
+                </table>
 
-                                View
+            </div>
 
-                            </a>
+        </div>
 
-                            <br />
-
-                            <a href="@item.SerialImage"
-                               download
-                               class="btn btn-sm btn-success mt-1">
-
-                                Download
-
-                            </a>
-                        }
-                        else
-                        {
-                            <span class="text-danger">
-
-                                NOT UPLOADED!
-
-                            </span>
-                        }
-
-                    </td>
-                    @* QR image *@
-                    <td>
-
-                        @if (!string.IsNullOrEmpty(item.QrImage))
-                        {
-                            <a href="@item.QrImage"
-                               target="_blank"
-                               class="btn btn-sm btn-primary">
-
-                                View
-
-                            </a>
-
-                            <br />
-
-                            <a href="@item.QrImage"
-                               download
-                               class="btn btn-sm btn-success mt-1">
-
-                                Download
-
-                            </a>
-                        }
-                        else
-                        {
-                            <span class="text-danger">
-
-                                NOT UPLOADED!
-
-                            </span>
-                        }
-
-                    </td>
-
-
-                </tr>
-                <!-- HIDDEN DETAILS ROW , this show after clicking on + button-->
-                <tr class="details-row"
-                    id="details-@item.Id"
-                    style="display:none; background:#f8f9fa;">
-
-                    <td colspan="13">
-
-                        <div class="p-3">
-
-                            <div class="row">
-
-                                <div class="col-md-4">
-                                    <b>Store :</b>
-                                    @item.Store?.StoreName
-                                </div>
-
-                                <div class="col-md-4">
-                                    <b>Remarks :</b>
-                                    @item.Remarks
-                                </div>
-
-                                <div class="col-md-4">
-                                    <b>Acquisition :</b>
-                                    @item.Acquisition
-                                </div>
-
-                            </div>
-
-                            <hr />
-
-                            <div class="row">
-
-                                <div class="col-md-4">
-
-                                    <b>Action :</b>
-
-                                    <br />
-
-                                    @* <a asp-page="/Admin/EditAsset"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-warning btn-sm">
-
-                                        Edit
-
-                                    </a> *@
-                                    <a asp-page="/Admin/Asset"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-warning btn-sm">
-
-                                        Edit
-
-                                    </a>
-
-                                    <a asp-page="/Admin/DeleteAsset"
-                                       asp-route-id="@item.Id" 
-                                       class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Are you sure you want to delete this asset?')">
-
-                                          Delete
-
-                                    </a>
-                                   
-
-                                    <a asp-page="/Admin/TransferAsset"
-                                       asp-route-id="@item.Id"
-                                       class="btn btn-info btn-sm">
-
-                                        Transfer
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                            
-
-                        </div>
-
-                    </td>
-
-                </tr>
-                
-            }
-
-        </tbody>
-
-    </table>
+    </div>
 
 </div>
-@section Scripts 
+
+<!-- ================================================= -->
+<!-- TRANSFER ASSET MODAL -->
+<!-- ================================================= -->
+
+<div class="modal fade"
+     id="transferModal"
+     tabindex="-1"
+     aria-labelledby="transferModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="transferModalLabel">
+                    Transfer Asset
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form method="post"
+                  asp-page-handler="Transfer">
+
+                <div class="modal-body">
+
+                    <!-- Asset ID -->
+
+                    <input type="hidden"
+                           id="transferAssetId"
+                           name="assetId" />
+
+
+                    <!-- TRANSFER FROM -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Transfer From<span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               id="transferFrom"
+                               class="form-control"
+                               readonly />
+
+                    </div>
+
+
+                    <!-- TRANSFER TO -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Transfer To<span class="text-danger">*</span>
+                        </label>
+
+                        <select name="toStoreId"
+                                id="transferTo"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                -- Select Option --
+                            </option>
+
+                            @foreach (var store in Model.Stores)
+                            {
+                                <option value="@store.Value">
+                                    @store.Text
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- REMARKS -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Remarks
+                        </label>
+
+                        <textarea name="remarks"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter transfer remarks"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Transfer Asset
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ========================================= -->
+    <!-- TRANSFER HISTORY MODAL -->
+    <!-- ========================================= -->
+
+    <div class="modal fade"
+         id="transferHistoryModal"
+         tabindex="-1"
+         aria-labelledby="transferHistoryModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title"
+                        id="transferHistoryModalLabel">
+
+                        Transfer History
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="transferHistoryContent">
+
+                        <div class="text-center">
+                            Loading...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+@section Scripts
 {
+
+
+         <!-- jQuery FIRST -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <!-- DataTables -->
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+        <!-- Required for Excel -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+        <!-- Required for PDF -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+        <!-- DataTables Buttons -->
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+
+        <!-- Excel / PDF / Print -->
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+        <!-- Fixed Header -->
+        <script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+
+        <script>
+
+        $(document).ready(function() {
+
+                    // ============================================
+                    // DATATABLE
+                    // ============================================
+
+                    var table = $('#assetListTable').DataTable(
+                    {
+
+                        pageLength: 10,
+
+                        searching: true,
+
+                        ordering: true,
+
+                        lengthMenu: [
+                            [10, 25, 50, 100],
+                            [10, 25, 50, 100]
+                        ],
+
+                        responsive: false,
+
+                        scrollX: true,
+
+                        autoWidth: false,
+
+                        // ================================
+                        // EXCEL / PDF / PRINT BUTTONS
+                        // ================================
+
+                        dom: 'lBfrtip', // toStore show entries 
+
+                        buttons: [
+
+                            // ============================
+                            // EXCEL
+                            // ============================
+
+                            {
+                                extend: 'excelHtml5',
+
+                                text: 'Excel',
+
+                                title: 'Asset List',
+
+                                filename: 'Asset_List',
+
+                                exportOptions: {
+                                    columns: ':visible:not(:first-child)'
+                                }
+                            },
+
+                            // ============================
+                            // PDF
+                            // ============================
+
+                            {
+                                extend: 'pdfHtml5',
+
+                                text: 'PDF',
+
+                                title: 'Asset List',
+
+                                filename: 'Asset_List',
+
+                                orientation: 'landscape',
+
+                                pageSize: 'A4',
+
+                                exportOptions: {
+                                    columns: ':visible:not(:first-child)'
+                                }
+                            },
+
+                            // ============================
+                            // PRINT
+                            // ============================
+
+                            {
+                                extend: 'print',
+
+                                text: 'Print',
+
+                                title: 'Asset List',
+
+                                exportOptions: {
+                                    columns: ':visible:not(:first-child)'
+                                }
+                            }
+
+                        ]
+
+                        });
+
+
+                        // ============================================
+                        // EXPAND / COLLAPSE
+                        // ============================================
+
+                        $('#assetListTable tbody').on(
+                            'click',
+                            '.details-control',
+                            function() {
+
+                                var tr = $(this).closest('tr');
+
+                                var row = table.row(tr);
+
+                                var button =
+                                    $(this).find('.details-btn');
+
+                    
+                                var assetId = tr.attr('data-id');
+
+                                var storeId = tr.attr('data-store-id');
+
+                                var storeName = tr.attr('data-store-name');
+
+
+                                // ========================================
+                                // CLOSE
+                                // ========================================
+
+                                if (row.child.isShown()) {
+
+                                    row.child.hide();
+
+                                    tr.removeClass('shown');
+
+                                    button.text('+');
+
+                                    return;
+                                }
+
+
+                        // ========================================
+                        // OPEN
+                        // ========================================
+
+                        var details = `
+
+                        <div class="p-3 bg-white border-top">
+
+                            <div class="row g-3">
+
+
+                                <!-- ========================== -->
+                                <!-- REMARKS -->
+                                <!-- ========================== -->
+
+                                <div class="col-md-4">
+
+                                    <strong>Remarks</strong>
+
+                                    <div class="mt-1">
+
+                                               ${escapeHtml(
+
+                                                       tr.attr('data-remarks') || ''
+                                       )}
+                   
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ========================== -->
+                                <!-- ASSET STATUS -->
+                                <!-- ========================== -->
+
+                                <div class="col-md-4">
+
+                                    <strong>Asset Status</strong>
+
+                                    <div class="mt-1">
+
+                                        <button type="button"
+                                                class="btn btn-link p-0 asset-status-btn"
+                                                data-asset-id="${assetId}"
+                                                data-status="${escapeHtml(tr.attr('data-status') || 'Active')}"
+                                                style="text-decoration:none;">
+
+                                            ${escapeHtml(tr.attr('data-status') || 'Active')}
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- ========================== -->
+                                <!-- AVAILABILITY -->
+                                <!-- ========================== -->
+
+                                <div class="col-md-4">
+
+                                    <strong>Availability</strong>
+
+                                    <div class="mt-1">
+
+                                        <span class="text-primary">
+                                            Available
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ========================== -->
+                                <!-- TRANSFER -->
+                                <!-- ========================== -->
+
+                                    <strong>Transfer</strong>
+
+                                        <div class="mt-2">
+
+                                            <button type="button"
+                                                    class="btn btn-primary btn-sm"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#transferModal"
+                                                    data-asset-id="${assetId}"
+                                                    data-store-id="${storeId}"
+                                                    data-store-name="${storeName}">
+
+                                                Transfer Store
+
+                                            </button>
+
+                                        <button type="button"
+                                                class="btn btn-info btn-sm transfer-history-btn"
+                                                data-asset-id="${assetId}"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#transferHistoryModal">
+
+                                            View
+
+                                        </button>
+
+                                        </div>
+
+
+                                            <!-- ========================== -->
+                                            <!-- ACTION -->
+                                            <!-- ========================== -->
+
+                                            <div class="col-md-12 border-top pt-3">
+
+                                                <strong>Action</strong>
+
+                                                <div class="mt-2">
+
+
+                                                    <a href="/Admin/Asset?id=${assetId}"
+                                                       class="btn btn-warning btn-sm">
+
+                                                        Edit
+
+                                                    </a>
+
+
+                                                    <a href="/Admin/AssetList?handler=Delete&id=${assetId}"
+                                                       class="btn btn-danger btn-sm"
+                                                       onclick="return confirm('Are you sure you want to delete this asset?');">
+
+                                                        Delete
+
+                                                    </a>
+
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                `;
+
+
+                                row.child(details).show();
+
+                                tr.addClass('shown');
+
+                                button.text('-');
+
+                            }
+                        );
+
+
+                        // ============================================
+                        // HTML ESCAPE
+                        // ============================================
+
+                        function escapeHtml(text) {
+
+                            return $('<div>')
+                                .text(text)
+                                .html();
+
+                        }
+
+                        // ============================================
+                        // ASSET STATUS - ACTIVATE / DEACTIVATE
+                        // ============================================
+
+                        $(document).on('click', '.asset-status-btn', function () {
+
+                            var button = $(this);
+
+                            var assetId = button.data('asset-id');
+
+                            var currentStatus = button.data('status');
+
+                            if (currentStatus === "Active") {
+
+                                var message =
+                                    "Are you Sure? You want to Deactivate Asset.";
+
+                                if (!confirm(message)) {
+                                    return;
+                                }
+
+                            }
+                            else {
+
+                                var message =
+                                    "Are you Sure? You want to Activate Asset.";
+
+                                if (!confirm(message)) {
+                                    return;
+                                }
+                            }
+
+                            // Create POST form dynamically
+                            var form = $('<form>', {
+                                method: 'post',
+                                action: '/Admin/AssetList?handler=ToggleStatus'
+                            });
+
+                            // Asset ID
+                            form.append(
+                                $('<input>', {
+                                    type: 'hidden',
+                                    name: 'id',
+                                    value: assetId
+                                })
+                            );
+
+                            // Anti-forgery token
+                            var token = $('input[name="__RequestVerificationToken"]').first().val();
+
+                            if (token) {
+
+                                form.append(
+                                    $('<input>', {
+                                        type: 'hidden',
+                                        name: '__RequestVerificationToken',
+                                        value: token
+                                    })
+                                );
+
+                            }
+
+                            $('body').append(form);
+
+                            form.submit();
+
+                        });
+
+                  });
+
+    </script>
+
+    @* //transfer history *@
 
     <script>
 
-        $(document).ready(function () {
+        $(document).on('click', '.transfer-history-btn', function() {
 
-            $('#assetTable').DataTable();
+            var assetId = $(this).data('asset-id');
+
+            $("#transferHistoryContent").html(`
+                    <div class="text-center">
+                        Loading...
+                    </div>
+                `);
+
+            $.get(
+                '/Admin/AssetList?handler=TransferHistory',
+                {
+                    assetId: assetId
+                },
+                function(data) {
+
+                    if (!data || data.length === 0) {
+
+                        $("#transferHistoryContent").html(`
+                                <div class="text-danger fw-bold">
+                                    No Data Found !!
+                                </div>
+                            `);
+
+                        return;
+                    }
+
+
+                    var html = `
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-striped">
+
+                                    <thead>
+                                        <tr>
+                                            <th>S.No.</th>
+                                            <th>Transfer Date</th>
+                                            <th>Transfer From</th>
+                                            <th>Transfer To</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                        `;
+
+
+                    $.each(data, function(index, item) {
+
+                        html += `
+                                <tr>
+
+                                    <td>
+                                        ${index + 1}
+                                    </td>
+
+                                    <td>
+                                        ${item.transferDate}
+                                    </td>
+
+                                    <td>
+                                        ${item.fromStore}
+                                    </td>
+
+                                    <td>
+                                        ${item.toStore}
+                                    </td>
+
+                                    <td>
+                                        ${item.remarks}
+                                    </td>
+
+                                </tr>
+                            `;
+
+                    });
+
+
+                    html += `
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+                        `;
+
+
+                    $("#transferHistoryContent").html(html);
+
+                }
+            );
 
         });
 
-        $(document).on('click', '.toggle-btn', function () {
+    </script>
 
-            var id = $(this).data('id');
+    <script>
 
-            $('#details-' + id).toggle();
+        document.addEventListener("DOMContentLoaded", function() {
 
-            if ($(this).text().trim() == '+')
-            {
-                $(this).text('-');
+            var transferModal =
+                document.getElementById("transferModal");
+
+            if (!transferModal) {
+                return;
             }
-            else
-            {
-                $(this).text('+');
-            }
+
+            transferModal.addEventListener("show.bs.modal", function(event) {
+
+                var button = event.relatedTarget;
+
+                // Asset ID
+                var assetId =
+                    button.getAttribute("data-asset-id");
+
+                // Current Store ID
+                var storeId =
+                    button.getAttribute("data-store-id");
+
+                // Current Store Name
+                var storeName =
+                    button.getAttribute("data-store-name");
+
+
+                // Set Asset ID
+                document.getElementById("transferAssetId").value =
+                    assetId;
+
+
+                // Set Transfer From
+                document.getElementById("transferFrom").value =
+                    storeName;
+
+
+                // Reset Transfer To
+                var transferTo =
+                    document.getElementById("transferTo");
+
+                transferTo.value = "";
+
+
+                // Enable all stores first
+                for (var i = 0; i < transferTo.options.length; i++) {
+
+                    transferTo.options[i].disabled = false;
+
+                }
+
+
+                // Disable current store
+                for (var i = 0; i < transferTo.options.length; i++) {
+
+                    if (transferTo.options[i].value == storeId) {
+
+                        transferTo.options[i].disabled = true;
+
+                    }
+
+                }
+
+            });
 
         });
 
     </script>
 
 }
-@* 
-<link rel="stylesheet"
-      href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
 
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+@section Styles
+{
 
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script> *@
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css" />
+
+   <style>
+
+       /* DataTables top controls */
+.dataTables_wrapper .dataTables_length {
+    margin-bottom: 15px;
+    margin-right: 15px;
+}
+
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 15px;
+}
+
+/* Show entries dropdown */
+.dataTables_wrapper .dataTables_length select {
+    margin: 0 6px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background-color: #fff;
+    min-width: 60px;
+}
+
+/* Excel / PDF / Print buttons */
+.dataTables_wrapper .dt-buttons {
+    margin-bottom: 15px;
+    margin-left: 10px;
+}
+
+.dataTables_wrapper .dt-buttons .dt-button {
+    margin-right: 8px !important;
+    padding: 8px 18px !important;
+    border: 1px solid #adb5bd !important;
+    border-radius: 5px !important;
+    background: #f8f9fa !important;
+    color: #212529 !important;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Excel */
+.dataTables_wrapper .dt-buttons .buttons-excel {
+    background: #198754 !important;
+    color: white !important;
+    border-color: #198754 !important;
+}
+
+/* PDF */
+.dataTables_wrapper .dt-buttons .buttons-pdf {
+    background: #dc3545 !important;
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+/* Print */
+.dataTables_wrapper .dt-buttons .buttons-print {
+    background: #0d6efd !important;
+    color: white !important;
+    border-color: #0d6efd !important;
+}
+
+/* Search box */
+.dataTables_wrapper .dataTables_filter input {
+    margin-left: 8px;
+    padding: 7px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+/* Add spacing between top controls */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dt-buttons,
+.dataTables_wrapper .dataTables_filter {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+   </style>
+
+
+}

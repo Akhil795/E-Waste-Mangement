@@ -1,0 +1,176 @@
+﻿@page
+@model E_Waste_Management.Pages.Admin.PermissionModel
+
+<div class="card p-4">
+
+    <h2 class="text-center text-info mb-4">
+        Add Permission
+    </h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form method="post">
+
+        <input type="hidden" asp-for="Permission.Id" />
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <label><b>Role</b></label>
+
+                <select asp-for="Permission.RoleId"
+                        asp-items="Model.Roles"
+                        class="form-control">
+
+                    <option value="">-- Select Role --</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label><b>Permissions</b></label>
+
+                <select asp-for="SelectedPermissions"
+                        asp-items="Model.PermissionList"
+                        multiple
+                        class="form-control"
+                        style="height:220px;">
+                </select>
+
+            </div>
+
+        </div>
+
+        <br />
+
+        <div class="text-center">
+
+            <button type="submit" class="btn btn-success px-5">
+                @(Model.Permission.Id == 0 ? "Add Permission" : "Update Permission")
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<br />
+
+<div class="card p-4">
+
+    <h3 class="text-center text-success">
+
+        Permission List
+
+    </h3>
+
+    <br />
+
+    <table id="permissionTable"
+           class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>#</th>
+
+                <th>Role</th>
+
+                <th>Department</th>
+
+                <th>Location</th>
+
+                <th>Permissions</th>
+
+                <th>Created On</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @{
+                int i = 1;
+            }
+
+            @foreach (var item in Model.PermissionViewList)
+            {
+                <tr>
+
+                    <td>@i</td>
+
+                    <td>@item.RoleName</td>
+
+                    <td>@item.DepartmentNames</td>
+
+                    <td>@item.LocationNames</td>
+
+                    <td>@item.PermissionNames</td>
+
+                    <td>@item.CreatedOn.ToString("dd-MMM-yyyy")</td>
+
+                    <td>
+
+                        <a asp-page="./Permission"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a asp-page="./Permission"
+                           asp-page-handler="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Delete this permission?')">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                i++;
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        $(document).ready(function(){
+
+            $('#permissionTable').DataTable();
+
+            setTimeout(function(){
+
+                $(".alert").fadeOut();
+
+            },3000);
+
+        });
+
+    </script>
+
+}

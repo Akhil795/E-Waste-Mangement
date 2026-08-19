@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace E_Waste_Mangement.Migrations
+namespace E_Waste_Management.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -39,8 +39,20 @@ namespace E_Waste_Mangement.Migrations
                     b.Property<string>("AssetName")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("AssetStatus")
+                        .HasColumnType("longtext");
+
                     b.Property<int>("AssetTypeId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Availability")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Barcode")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("BarcodeId")
+                        .HasColumnType("longtext");
 
                     b.Property<string>("CompanyCode")
                         .IsRequired()
@@ -56,6 +68,9 @@ namespace E_Waste_Mangement.Migrations
 
                     b.Property<string>("PlantCode")
                         .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("QrCode")
                         .HasColumnType("longtext");
 
                     b.Property<string>("QrImage")
@@ -88,6 +103,40 @@ namespace E_Waste_Mangement.Migrations
                     b.ToTable("Assets");
                 });
 
+            modelBuilder.Entity("E_Waste_Management.Models.AssetTransferHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FromStoreId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("ToStoreId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TransferDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssetId");
+
+                    b.HasIndex("FromStoreId");
+
+                    b.HasIndex("ToStoreId");
+
+                    b.ToTable("AssetTransferHistories");
+                });
+
             modelBuilder.Entity("E_Waste_Management.Models.AssetType", b =>
                 {
                     b.Property<int>("Id")
@@ -100,7 +149,13 @@ namespace E_Waste_Mangement.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("AssetOtherInfo")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("DocumentPath")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ImagePath")
                         .HasColumnType("longtext");
 
                     b.Property<int?>("LocationId")
@@ -157,6 +212,29 @@ namespace E_Waste_Mangement.Migrations
                     b.HasIndex("LocationId");
 
                     b.ToTable("AssetTypes");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.AssetTypeLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AssetTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LocationId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssetTypeId");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("AssetTypeLocations");
                 });
 
             modelBuilder.Entity("E_Waste_Management.Models.CreateUser", b =>
@@ -222,49 +300,60 @@ namespace E_Waste_Mangement.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CPFNo")
-                        .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("CreatedOn")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("DateOfBirth")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Department")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Designation")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int?>("EmployeeTypeId")
+                    b.Property<int>("EmployeeTypeId")
                         .HasColumnType("int");
 
                     b.Property<string>("EmploymentType")
                         .HasColumnType("longtext");
 
                     b.Property<string>("Grade")
-                        .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<string>("HODCPFNo")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("HODDepartment")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("HODDesignation")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("HODName")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<DateTime?>("JoiningDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("LocationId")
+                    b.Property<int?>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<string>("Mobile")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<int>("SubLocationId")
+                    b.Property<int?>("SubLocationId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -310,6 +399,9 @@ namespace E_Waste_Mangement.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("AssetType")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Availability")
                         .HasColumnType("longtext");
 
                     b.Property<string>("BarcodeId")
@@ -415,6 +507,76 @@ namespace E_Waste_Mangement.Migrations
                     b.ToTable("Locations");
                 });
 
+            modelBuilder.Entity("E_Waste_Management.Models.Permission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("PermissionIds")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("Permissions");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.PermissionMaster", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("PermissionName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PermissionMasters");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.Role", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("DepartmentIds")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("LocationIds")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RoleName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Roles");
+                });
+
             modelBuilder.Entity("E_Waste_Management.Models.State", b =>
                 {
                     b.Property<int>("Id")
@@ -440,11 +602,19 @@ namespace E_Waste_Mangement.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Remarks")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StateId")
+                        .HasColumnType("int");
+
                     b.Property<string>("StoreName")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("StateId");
 
                     b.ToTable("Stores");
                 });
@@ -493,6 +663,33 @@ namespace E_Waste_Mangement.Migrations
                     b.Navigation("Store");
                 });
 
+            modelBuilder.Entity("E_Waste_Management.Models.AssetTransferHistory", b =>
+                {
+                    b.HasOne("E_Waste_Management.Models.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("E_Waste_Management.Models.Store", "FromStore")
+                        .WithMany()
+                        .HasForeignKey("FromStoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("E_Waste_Management.Models.Store", "ToStore")
+                        .WithMany()
+                        .HasForeignKey("ToStoreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Asset");
+
+                    b.Navigation("FromStore");
+
+                    b.Navigation("ToStore");
+                });
+
             modelBuilder.Entity("E_Waste_Management.Models.AssetType", b =>
                 {
                     b.HasOne("E_Waste_Management.Models.Location", "Location")
@@ -502,11 +699,13 @@ namespace E_Waste_Mangement.Migrations
                     b.Navigation("Location");
                 });
 
-            modelBuilder.Entity("E_Waste_Management.Models.Employee", b =>
+            modelBuilder.Entity("E_Waste_Management.Models.AssetTypeLocation", b =>
                 {
-                    b.HasOne("E_Waste_Management.Models.EmployeeType", "EmployeeType")
+                    b.HasOne("E_Waste_Management.Models.AssetType", "AssetType")
                         .WithMany()
-                        .HasForeignKey("EmployeeTypeId");
+                        .HasForeignKey("AssetTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("E_Waste_Management.Models.Location", "Location")
                         .WithMany()
@@ -514,11 +713,26 @@ namespace E_Waste_Mangement.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("E_Waste_Management.Models.SubLocation", "SubLocation")
+                    b.Navigation("AssetType");
+
+                    b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.Employee", b =>
+                {
+                    b.HasOne("E_Waste_Management.Models.EmployeeType", "EmployeeType")
                         .WithMany()
-                        .HasForeignKey("SubLocationId")
+                        .HasForeignKey("EmployeeTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("E_Waste_Management.Models.Location", "Location")
+                        .WithMany()
+                        .HasForeignKey("LocationId");
+
+                    b.HasOne("E_Waste_Management.Models.SubLocation", "SubLocation")
+                        .WithMany()
+                        .HasForeignKey("SubLocationId");
 
                     b.Navigation("EmployeeType");
 
@@ -555,6 +769,28 @@ namespace E_Waste_Mangement.Migrations
                     b.Navigation("State");
 
                     b.Navigation("Store");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.Permission", b =>
+                {
+                    b.HasOne("E_Waste_Management.Models.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("E_Waste_Management.Models.Store", b =>
+                {
+                    b.HasOne("E_Waste_Management.Models.State", "State")
+                        .WithMany()
+                        .HasForeignKey("StateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("State");
                 });
 
             modelBuilder.Entity("E_Waste_Management.Models.SubLocation", b =>
